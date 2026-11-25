@@ -238,7 +238,7 @@ Plik \texttt{AdminConsts.cs} zawiera stałe związane z kontem administratora ap
 W przypadku tras przygotowanie danych testowych obejmowało wczytanie punktów lokalizacyjnych z pliku \texttt{Locations.csv}, znajdującego się w folderze głównym projektu.
 Same dane lokalizacyjne były pobrane ze strony \url{www.overpass-turbo.eu} za pomocą zapytania Overpass API z listingu \ref{list:overpassQuery}:
 
-\begin{lstlisting}[label=list:overpassQuery,caption=Zapytanie Overpass API do pobrania danych lokalizacyjnyUżytkownik przy uruchomieniu aplikacji trafia na stronę głównąch,style=overpassstyle]
+\begin{lstlisting}[label=list:overpassQuery,caption=Zapytanie Overpass API do pobrania danych lokalizacyjnych,style=overpassstyle]
 [out:csv(::lat, ::lon, "addr:street", "addr:housenumber", "addr:postcode", "addr:city"; true; "; ")][timeout:25];
 
 (
@@ -291,7 +291,7 @@ Eider-Rider.Persistence
 Na podstawie zdefiniowanych encji w projekcie \texttt{Eider-Rider.Persistence} stworzono diagram relacji klas encji przedstawiony na rysunku \ref{fig:entity-class-diagram}.
 \begin{figure}[h]
 	\centering
-	\includegraphics[width=0.9\linewidth]{rys04/CLASS_ER-v2.drawio.pdf}
+	\includegraphics[width=\linewidth]{rys04/CLASS_ER-v2.drawio.pdf}
 	\caption{Diagram relacji klas encji}
 	\label{fig:entity-class-diagram}
 \end{figure}
