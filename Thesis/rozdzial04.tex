@@ -11,7 +11,7 @@ Ma ona na celu dodanie obsługi schematu bezpieczeństwa posiadacza (ang.~\emph{
 Pozwala to na dodanie w łatwy sposób tokenu uzyskanego po zalogowaniu do nagłówków żądań wysyłanych do API.
 Opisaną strukturę projektu API przedstawiono na listingu \ref{list:apiStructure}.
 
-\begin{lstlisting}[label=list:apiStructure,caption=Struktura projektu API,style=folderview]
+\begin{lstlisting}[label=list:apiStructure,caption=Struktura projektu API,style=folderview,basicstyle=\ttfamily\tiny]
 Eider-Rider.Api
 |-- Controllers
 |   |-- CarController.cs
@@ -129,7 +129,7 @@ Klasy realizujące logikę biznesową znajdują się w folderach dzielących je 
 Dodatkowo, w zależności od implementowanych funkcji, znajdują się również foldery zawierające serwisy oraz wyniki zapytań.
 Strukturę projektu \texttt{Eider-Rider.Core} przedstawiono na listingu \ref{list:coreStructure}.
 
-\begin{lstlisting}[label=list:coreStructure,caption=Struktura projektu logiki biznesowej,style=folderview]
+\begin{lstlisting}[label=list:coreStructure,caption=Struktura projektu logiki biznesowej,style=folderview,basicstyle=\ttfamily\tiny]
 Eider-Rider.Core
 |-- Cars
 |   |-- Commands
@@ -189,7 +189,7 @@ Do klas pomocniczych należy serwis \texttt{AuthorizedUserProvider}, który udos
 Następnymi takimi klasami są \texttt{IEiderRiderOptions} oraz \texttt{OptionsExtensions}.
 Umożliwiają one odpowiednio określenie nazw sekcji konfiguracyjnych przez klasy ustawień oraz wiązanie tych sekcji z klasami i walidację ich wartości podczas uruchamiania aplikacji.
 Struktura projektu \texttt{Eider-Rider.Core.Common} przedstawiono na listingu \ref{list:authStructure}.
-\begin{lstlisting}[label=list:commonsStructure,caption=Struktura projektu wspólnych klas pomocniczych,style=folderview]
+\begin{lstlisting}[label=list:commonsStructure,caption=Struktura projektu wspólnych klas pomocniczych,style=folderview,basicstyle=\ttfamily\tiny]
 Eider-Rider.Core.Common
 |-- Abstractions
 |   |-- IAuthorizedUserProvider.cs
@@ -211,7 +211,7 @@ Klasa \texttt{JwtSettings} zawiera ustawienia konfiguracyjne związane z tokenam
 Warto wspomnieć, iż hasła użytkowników są przechowywane w postaci skrótów kryptograficznych szyfrowanych za pomocą algorytmu \texttt{PBKDF2} \cite{ASP_NET_CORE_SECURITY}.
 Struktura projektu \texttt{Eider-Rider.Core.Auth} przedstawiono na listingu \ref{list:authStructure}.
 
-\begin{lstlisting}[label=list:authStructure,caption=Struktura projektu uwierzytelniania,style=folderview]
+\begin{lstlisting}[label=list:authStructure,caption=Struktura projektu uwierzytelniania,style=folderview,basicstyle=\ttfamily\tiny]
 Eider-Rider.Core.Auth
 |-- Interfaces
 |   |-- IRefreshTokenService.cs
@@ -253,7 +253,7 @@ out body 1000;
 
 Struktura projektu \texttt{Eider-Rider.Persistence} została przedstawiona na listingu \ref{list:persistenceStructure}.
 
-\begin{lstlisting}[label=list:persistenceStructure,caption=Struktura projektu dostępu do bazy danych,style=folderview]
+\begin{lstlisting}[label=list:persistenceStructure,caption=Struktura projektu dostępu do bazy danych,style=folderview,basicstyle=\ttfamily\tiny]
 Eider-Rider.Persistence
 |-- Domain
 |   |-- Cars
@@ -301,7 +301,8 @@ Na podstawie zdefiniowanych encji w projekcie \texttt{Eider-Rider.Persistence} s
 
 \section{Aplikacja internetowa}
 Projekt z klientem cechuje się o wiele prostszą strukturą w porównaniu do serwera. Przedstawiono ją na listingu \ref{list:clientStructure}.
-\begin{lstlisting}[label=list:clientStructure,caption=Struktura projektu klienta,style=folderview]
+
+\begin{lstlisting}[label=list:clientStructure,caption=Struktura projektu klienta,style=folderview,basicstyle=\ttfamily\tiny]
 Eider-Rider.App/src
 |-- App.tsx
 |-- Auth
@@ -327,6 +328,7 @@ Eider-Rider.App/src
     |-- PassengerPage.tsx
     \-- RegisterPage.tsx
 \end{lstlisting}
+
 W tabeli \ref{tab:pliki-frontend} wykazano najważniejsze pliki i ich funkcje w aplikacji internetowej.
 
 \begin{table}[htb]
@@ -401,23 +403,17 @@ Użytkownik podczas rejestracji ma również możliwość wyboru, czy chce zarej
 Pokazano to na rysunku \ref{fig:impl_register_login}.
 \begin{figure}[htb]
   \centering
-  \begin{minipage}[t]{0.475\textwidth}
-    \centering
-    \vtop{\vskip-2ex\hbox{{\includegraphics[width=\linewidth,height=0.475\textheight,keepaspectratio]{rys04/Register_view.png}}}}
-    (a) Widok rejestracji
-  \end{minipage}
-  \hfill
-  \begin{minipage}[t]{0.475\textwidth}
-    \centering
-    \vtop{\vskip-2ex\hbox{{\includegraphics[width=\linewidth,height=0.475\textheight,keepaspectratio]{rys04/Login_view.png}}}}
-    (b) Widok logowania
-  \end{minipage}
-  \caption{Widoki rejestracji i logowania.}
+\begin{tabular}{ll}
+    a) \vtop{\vskip-2ex\hbox{{\includegraphics[width=.48\linewidth]{rys04/Register_view.png}}}}
+    &
+  b)  \vtop{\vskip-2ex\hbox{{\includegraphics[width=.48\linewidth]{rys04/Login_view.png}}}}
+	\end{tabular}
+  \caption{Widoki: a) rejestracji, b) logowania.}
   \label{fig:impl_register_login}
 \end{figure}
 
 Po zalogowaniu jako pasażer, pokazywana jest strona składająca się z mapy oraz panelu bocznego umożliwiającego doprecyzowanie kryteriów wyszukiwania tras jak na rysunku \ref{fig:impl_passenger_main_page}.
-W przypadku znalezienia odpowiedniej trasy, wyświetlana jest informacja o niej, a na mapie pojawia się linia prosta łącząca punkt początkowy z punktem końcowym trasy. pokazano to na rysunku \ref{fig:impl_passenger_route_found_view}. 
+W~przypadku znalezienia odpowiedniej trasy, wyświetlana jest informacja o niej, a na mapie pojawia się linia prosta łącząca punkt początkowy z punktem końcowym trasy. pokazano to na rysunku \ref{fig:impl_passenger_route_found_view}. 
 Na pasku narzędzi na górze pojawia się ikona książki, po kliknięciu jej użytkownikowi wyświetlana jest lista jego rezerwacji oraz ich statusy.
 W przypadku zaakceptowanej przez kierowcę rezerwacji, pasażer otrzymuje również numer kontaktowy do kierowcy, co pokazano na rysunku \ref{fig:impl_passenger_reservation_confirmed_view}. 
 \begin{figure}[htb]
@@ -433,10 +429,10 @@ W przypadku zaakceptowanej przez kierowcę rezerwacji, pasażer otrzymuje równi
 	\caption{Widok znalezionej trasy}
 	\label{fig:impl_passenger_route_found_view}
 \end{figure}
-
+\clearpage
 \begin{figure}[htb]
 	\centering
-	\includegraphics[width=0.7\linewidth]{rys04/Passenger_reservation_confirmed_view_cropped.png}
+	\includegraphics[width=0.65\linewidth]{rys04/Passenger_reservation_confirmed_view_cropped.png}
 	\caption{Widok rezerwacji po potwierdzeniu}
 	\label{fig:impl_passenger_reservation_confirmed_view}
 \end{figure}
@@ -445,7 +441,7 @@ Strona kierowcy przedstawiona na rysunku \ref{fig:impl_driver_main_page_cropped}
 Różni się ona tym, że panel po lewej stronie mapy ma dodatkowe opcje związane z ustaleniem detali trasy, takich jak między innymi umowna nazwa puntu odbioru (np.\ Parking pod sklepem).
 \begin{figure}[htb]
 	\centering
-	\includegraphics[width=0.8\linewidth]{rys04/Driver_view.png}
+	\includegraphics[width=0.75\linewidth]{rys04/Driver_view.png}
 	\caption{Strona główna kierowcy}
 	\label{fig:impl_driver_main_page_cropped}
 \end{figure}
@@ -454,7 +450,7 @@ Kierowca jednak ma możliwość wyświetlenia rezerwacji na jego oferty przejazd
 
 \begin{figure}[htb]
 	\centering
-	\includegraphics[width=0.7\linewidth]{rys04/Driver_reservations_view_cropped.png}
+	\includegraphics[width=0.55\linewidth]{rys04/Driver_reservations_view_cropped.png}
 	\caption{Widok rezerwacji na trasy kierowcy}
 	\label{fig:impl_driver_reservations_view}
 \end{figure}
@@ -462,7 +458,7 @@ Obok ikony rezerwacji pojawia się również ikona samochodu.
 Jeśli kierowca chce zmienić dane swojego pojazdu w celu zmiany liczby wolnych foteli, spalania, numeru rejestracyjnego oraz nazwy pojazdu, może to zrobić za pomocą widoku przedstawionego na rysunku \ref{fig:impl_driver_car_view}. 
 \begin{figure}[htb]
 	\centering
-	\includegraphics[width=0.7\linewidth]{rys04/Driver_car_view_cropped.png}
+	\includegraphics[width=0.55\linewidth]{rys04/Driver_car_view_cropped.png}
 	\caption{Widok danych samochodu kierowcy}
 	\label{fig:impl_driver_car_view}
 \end{figure}
@@ -471,7 +467,7 @@ Na liście tras możliwe jest ich odwołanie. Po wejściu w panel rekomendacji p
 Bierze on pod uwagę dystans do przebycia, spalanie, cenę paliwa oraz liczbę osób w samochodzie.
 % TO DO: proszę poprawić, by rysunki składające się z części wyglądały tak jak w rozdziale 3 (caption z a) .. b) ...)
 % DONE: poprawione
-\begin{figure}[h]
+\begin{figure}[H]
   \centering
   \begin{tabular}{ll}
     a) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.45]{rys04/Driver_routes_view_cropped.png}}} &
@@ -481,7 +477,6 @@ Bierze on pod uwagę dystans do przebycia, spalanie, cenę paliwa oraz liczbę o
   \label{fig:impl_driver_routes}
 \end{figure}
 
-\newpage
 
 \subsection{Integracja z REST API}
 \texttt{App.tsx} ,,opakowuje'' router w \texttt{AuthProvider}, który przechowuje token JWT oraz token odświeżania, pokazano to na listingu \ref{list:app_tsx}.

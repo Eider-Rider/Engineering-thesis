@@ -30,12 +30,12 @@ Wymienione oraz pozostałe najważniejsze narzędzia wraz z ich wersjami opisano
 \begin{tabularx}{\linewidth}{|c|c|X|} \hline
 Narzędzie & Wersja & Opis \\ \hline\hline
 \texttt{TypeScript} & \texttt{7.0.2} & Język używany do implementacji aplikacji. \\ \hline
-\texttt{React} & \texttt{19.3.1} & Biblioteka \texttt{JavaScript} do budowy interfejsu użytkownika w oparciu o komponenty.  \\ \hline
+\texttt{React} & \texttt{19.3.1} & Biblioteka \texttt{JavaScript} do budowy interfejsu użytkownika w~oparciu o~komponenty.  \\ \hline
 \texttt{Vite} & \texttt{7.1.9} & Narzędzie do uruchamiania serwera deweloperskiego oraz budowania aplikacji do wersji produkcyjnej. \\ \hline
 \texttt{Node.js} & \texttt{22} & Środowisko uruchomieniowe \texttt{JavaScript} \\ \hline
 \texttt{npm} & \texttt{12.2.2} & Menedżer pakietów używany do instalowania zależności i uruchamiania skryptów projektu. \\ \hline
 \texttt{Material UI} & \texttt{6.4.5} & Biblioteka komponentów interfejsu dla \texttt{React}. \\ \hline
-\texttt{Emotion} & \texttt{11.14.0} & Biblioteka do stylizacji komponentów wykorzystywana przez \texttt{Material UI}. \\ \hline
+\texttt{Emotion} & \texttt{11.14.0} & Biblioteka do stylizacji komponentów używana przez \texttt{Material UI}. \\ \hline
 \texttt{Leaflet} & \texttt{1.9.4} & Biblioteka map oraz jej integracja z komponentami \texttt{React}. \\ \hline
 \texttt{Axios} & \texttt{1.7.2} & Biblioteka do wykonywania żądań HTTP do API. \\ \hline
 \end{tabularx}
@@ -51,8 +51,8 @@ Narzędzie & Wersja & Opis \\ \hline\hline
 \texttt{C\#} & \texttt{14} & Język programowania używany do implementacji serwera.  \\ \hline
 \texttt{ASP.NET Core} & \texttt{10.0} & Framework do API  \\ \hline
 \texttt{Entity Framework Core} & \texttt{10.0.14} & ORM do mapowania obiektów na dane oraz obsługi dostępu do bazy danych.  \\ \hline
-\texttt{Scalar.AspNetCore} & \texttt{2.18.7} & Interfejs dokumentacji i eksploracji API, zintegrowany z ASP.NET Core.  \\ \hline
-\texttt{NetTopologySuite} & \texttt{10.0.3} & Obsługa typów i operacji danych przestrzennych używana z PostgreSQL.  \\ \hline
+\texttt{Scalar.AspNetCore} & \texttt{2.18.7} & Interfejs dokumentacji i eksploracji API, zintegrowany z~ASP.NET Core.  \\ \hline
+\texttt{NetTopologySuite} & \texttt{10.0.3} & Obsługa typów i operacji danych przestrzennych używana z~PostgreSQL.  \\ \hline
 \texttt{DispatchR.Mediator} & \texttt{2.3.1} & Biblioteka implementująca wzorzec mediator do przekazywania i obsługi żądań w aplikacji.  \\ \hline
 \texttt{Bogus} & \texttt{35.6.5} & Biblioteka do generowania przykładowych i testowych danych.  \\ \hline
 \texttt{IdentityModel.Tokens} & \texttt{8.23.0} & Biblioteka do tworzenia i weryfikacji tokenów JWT.  \\ \hline
@@ -82,7 +82,7 @@ W celu ich osiągnięcia zastosowano wzorce projektowe, które pozwoliły na uzy
 \textbf{CQRS (ang.~\emph{Command Query Responsibility Segregation})} to wzorzec projektowy, który rozdziela operacje modyfikujące stan systemu (komendy) od operacji odczytujących dane (zapytania) \cite{MS_CQRS}.
 W zaimplementowaniu tego wzorca użyto biblioteki \texttt{DispatchR}, która udostępnia mechanizm oparty o wzorzec mediatora pozwalający na obsługę komend i zapytań w sposób scentralizowany.
 Pozwala to na lepszą skalowalność i czytelność kodu. Zastosowanie tego wzorca w projekcie pokazano na przykładzie folderu \texttt{Routes} w module \texttt{Eider-Rider.Core}.
-\begin{lstlisting}[label=list:cqrsExample,caption=Przykład zastosowania wzorca CQRS w module Routes,style=folderview]
+\begin{lstlisting}[label=list:cqrsExample,caption=Przykład zastosowania wzorca CQRS w module Routes,style=folderview, basicstyle=\ttfamily\tiny]
 Eider-Rider.Core
 |-- Routes
 |   |-- Abstractions
@@ -216,12 +216,11 @@ Wywołanie algorytmu odbywa się poprzez wywołanie metody \texttt{MatchRoute}, 
 Serwis ten zawiera ważną deklarację statycznego obiektu \texttt{GeometryFactory}, który jest parametryzowany kodem SRID=4326 (ang.~\emph{Spatial Reference System Identifier}) odpowiadającym układowi współrzędnych WGS84 \cite{IAG_WGS84_2025}.
 \texttt{GeometryFactory} jest wykorzystywany do tworzenia punktów pasażera ze współrzędnych z zapytania \ref{list:matchPrep}. 
 Wynika to z faktu, iż klasa \texttt{Point} z biblioteki \texttt{NetTopologySuite} nie mówi, w jakim układzie są przechowywane współrzędne, dlatego konieczne jest określenie SRID przy tworzeniu punktów.
-\begin{lstlisting}[label=list:matchPrep,caption=Przygotowanie serwisu RouteMatchingService,style=sharpcstyle]
+\begin{lstlisting}[label=list:matchPrep,caption=Przygotowanie serwisu \texttt{RouteMatchingService},style=sharpcstyle]
 public class RouteMatchingService : IRouteMatchingService
 {
     private static readonly GeometryFactory Wgs84 =
         NtsGeometryServices.Instance.CreateGeometryFactory(srid: 4326);
-
     [...]
 
     public async Task<RouteDto?> MatchRoute(GetMatchedRouteQuery query, CancellationToken ct)
@@ -402,7 +401,7 @@ public record CalculatedRoute
 
 Podobnie jak w przypadku algorytmu doboru tras do pasażerów, algorytm musiał zostać zaimplementowany poprzez zapytanie SQL.
 Pierwsza część zapytania SQL jest bardzo podobna do tej wykorzystywanej w algorytmie doboru tras do pasażerów. 
-Przygotowuje ona zbiór wierzchołków grafu drogowego oraz wybiera wierzchołki grafu najbliższe punktowi początkowemu i końcowemu trasy.
+Przygotowuje ona zbiór wierzchołków grafu drogowego oraz wybiera wierzchołki grafu najbliższe punktowi początkowemu i~końcowemu trasy.
 Podobny sposób przygotowania wierzchołków i wyboru najbliższych punktów przedstawiono wcześniej na listingu \ref{list:sqlClosestNodes}.
 Warto wspomnieć, iż parametr \texttt{directed} w zapytaniu SQL jest oznaczony tutaj jako \texttt{true}. Graf jest wtedy traktowany jako skierowany.
 Kierowca porusza się po drodze samochodem, więc w przeciwieństwie do pieszego, algorytm musi uwzględniać kierunek ruchu na drogach.
@@ -462,4 +461,4 @@ SELECT
 WHERE EXISTS (SELECT 1 FROM edges)
 \end{lstlisting}
 Wynik zostaje zmapowany na obiekt \texttt{CalculatedRoute}. 
-Jeśli obliczanie trasy się nie udało i w miejscu obiektu jest \texttt{null}, metoda zwraca wyjątek \texttt{RouteCalculationException}.
+Jeśli obliczanie trasy się nie udało i~w~miejscu obiektu jest \texttt{null}, metoda zwraca wyjątek \texttt{RouteCalculationException}.
