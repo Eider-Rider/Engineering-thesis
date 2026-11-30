@@ -16,13 +16,12 @@ Sam model bazy danych został zdefiniowany przy użyciu \texttt{Entity Framework
 Do pracy z danymi przestrzennymi wykorzystano bibliotekę \texttt{NetTopologySuite}, która integruje się z \texttt{Entity Framework Core} i umożliwia przechowywanie oraz przetwarzanie danych geograficznych w bazie danych.
 
 Jako system relacyjnej bazy danych wykorzystano \texttt{PostgreSQL}. 
-% Mam to słowo podkreślone ale w razie wątpliwości: https://dobryslownik.pl/slowo/otwarto%C5%BAr%C3%B3d%C5%82owy/225915/ 
-Jest to popularny, otwartoźródłowy system, który po zainstalowaniu rozszerzeń \texttt{PostGIS} oraz \texttt{pgRouting} umożliwia przechowywanie oraz przetwarzanie danych geograficznych i tras w bazie danych.
+Jest to popularny, otwartoźródłowy system, który po zainstalowaniu rozszerzeń \texttt{PostGIS} oraz \texttt{pgRouting} umożliwia przechowywanie oraz przetwarzanie danych geograficznych i tras w bazie danych \cite{MASTERING_POSTGIS}.
 
-Sam system został skonteneryzowany przy użyciu \texttt{Docker}, co umożliwia łatwe uruchamianie oraz zarządzanie wszystkimi komponentami aplikacji w izolowanych kontenerach.
+% Zakomentowałem na razie bo jeszcze nie ma dockera
+%Sam system został skonteneryzowany przy użyciu \texttt{Docker}, co umożliwia łatwe uruchamianie oraz zarządzanie wszystkimi komponentami aplikacji w izolowanych kontenerach.
 
 Wymienione oraz pozostałe najważniejsze narzędzia wraz z ich wersjami opisano w tabelach \ref{tab:narzedzia-front}, \ref{tab:narzedzia-back} oraz \ref{tab:narzedzia-db}.
-% Czy mam do wszystkich narzędzi dodać źródła w bibliografii?
 \begin{table}[htb]
 \small
 \centering
@@ -103,7 +102,7 @@ Eider-Rider.Core
 \end{lstlisting}
 \subsection{Wzorzec rozszerzenia serwisów}
 W każdym module systemu znajduje się plik \texttt{ServiceExtensions.cs}, który zawiera metody rozszerzające dla serwisów zdefiniowanych w danym module. 
-Dzięki temu plik \texttt{Program.cs} w module \texttt{Eider-Rider.Api} nie musi wywoływać konfiguracji każdego serwisu, jedynie wywołuje metody rozszerzające zdefiniowane w poszczególnych modułach.
+Dzięki temu plik \texttt{Program.cs} w~module \texttt{Eider-Rider.Api} nie musi wywoływać konfiguracji każdego serwisu, jedynie wywołuje metody rozszerzające zdefiniowane w poszczególnych modułach.
 Zmniejsza to jego objętość i poprawia czytelność kodu.
 Sam wzorzec polega na stworzeniu statycznej metody zwracającej \texttt{IServiceCollection}, która rejestruje i konfiguruje serwisy w kontenerze zależności \cite{SERVICE_EXTENSIONS}.
 Następnie wystarczy wywołać tę metodę w pliku \texttt{Program.cs}.
@@ -141,7 +140,7 @@ public class JwtSettings : IEiderRiderOptions
 W pewnym momencie rozwoju systemu liczba zależności między modułami rośnie do momentu, w którym przedstawienie jego struktury na diagramie i utrzymywanie go przestaje mieć sens.
 Mediator to behawioralny wzorzec projektowy pozwalający zredukować sprzężenie pomiędzy komponentami programu poprzez zmuszenie ich do komunikacji za pośrednictwem obiektu zwanego mediatorem.
 Jak wspomniano przy opisie wzorca CQRS, mediator został wykorzystany do scentralizowanej obsługi komend i zapytań.
-Mediator ułatwia modyfikację, rozszerzanie i ponowne wykorzystanie komponentów.
+Mediator ułatwia modyfikację, rozszerzanie i~ponowne wykorzystanie komponentów.
 \begin{figure}[h]
 	\centering
 	\includegraphics[scale=1.2]{rys03/Mediator_comparison.pdf}
@@ -202,7 +201,7 @@ W obecnej wersji nie ma przewidzianego mechanizmu uwzględniającego wysadzenie 
     \end{itemize}
     \item Wstępne posortowanie odfiltrowanych tras na podstawie sumy odległości w linii prostej pomiędzy punktami początkowymi i końcowymi kierowcy oraz pasażera.
     \item Przygotowanie reprezentacji grafu sieci drogowej.
-    \item Dopasowanie podanych przez użytkowników punktów do najbliższych wierzchołków w grafie.
+    \item Dopasowanie podanych przez użytkowników punktów do najbliższych wierzchołków w~grafie.
     \item Wyznaczenie rzeczywistej drogi dojazdu w sieci drogowej przy użyciu algorytmu Dijkstry.
     \begin{itemize}
         \item Obliczenie odległości od punktu początkowego pasażera do punktów początkowych tras kierowców
@@ -310,7 +309,7 @@ Z racji na to, iż tras kandydujących jest wiele, wymagane było użycie \textt
 W kawałku kodu przedstawionego na listingu \ref{list:sqlDistCalc} realizowany jest krok 5.\ algorytmu, czyli obliczana jest odległość rzeczywistej drogi dojazdu w sieci drogowej przy użyciu algorytmu Dijkstry.
 Drogi traktowane są jako graf nieskierowany (zachowanie określone przez ostatni parametr funkcji \texttt{pgr\_dijkstraCost} - \texttt{directed := false})
 ze względu na to, iż pieszych nie obowiązują kierunki ruchu drogowego, mają jedynie trzymać się prawej strony drogi.
-W przypadku, gdy początek trasy jest tym samym węzłem, co punkt startowy pasażera, przypisywany jest koszt 0, obsługuje to fragment kodu z użyciem operatora \texttt{UNION ALL}.
+W~przypadku, gdy początek trasy jest tym samym węzłem, co punkt startowy pasażera, przypisywany jest koszt 0, obsługuje to fragment kodu z użyciem operatora \texttt{UNION ALL}.
 \begin{lstlisting}[label=list:sqlDistCalc,caption=Obliczenie odległości między punktami,style=sqlstyle]
 leg1 AS (
     SELECT end_vid, agg_cost
@@ -356,7 +355,6 @@ Końcowe zapytanie \texttt{SELECT} sumuje koszty obu odcinków trasy, sortuje wy
 \end{lstlisting}
 % TO DO: usunąłem         """)
 \texttt{FirstOrDefaultAsync(ct)} zwraca wynik jako \texttt{RouteDistance} lub \texttt{null}, jeśli nie znaleziono odpowiedniej trasy.
-% też podkreśla ale jest takie słowo https://sjp.pl/zmapowa%C4%87
 Jeśli zwrócono ID trasy, następuje zmapowanie danych trasy z bazy danych na obiekt \texttt{RouteDto}.
 \begin{lstlisting}[label=list:mapResultToRouteDto,caption=Mapowanie wyniku zapytania na obiekt RouteDto,style=sharpcstyle]
         .FirstOrDefaultAsync(ct);
@@ -380,3 +378,88 @@ Jeśli zwrócono ID trasy, następuje zmapowanie danych trasy z bazy danych na o
 
 private sealed record RouteDistance(Guid RouteId, double TotalDistance);
 \end{lstlisting}
+\section{Opis algorytmu wyznaczania tras}
+Algorytm wyznaczania tras znajduje się w klasie \texttt{RouteCalculator.cs}. 
+Wyznacza on trasę o najmniejszej sumie kosztów krawędzi oraz oblicza jej długość i przebieg.
+Metoda \texttt{CalculateRouteAsync} tej klasy jest wywoływana w metodzie \texttt{Handle} klasy \texttt{CreateRouteCommandHandler} przy tworzeniu trasy przez kierowcę.
+
+Metodzie przekazywany jest rekord \texttt{RouteLengthCalculationRequest} zawierający punkt początkowy i końcowy trasy,
+Wynikiem działania jest rekord \texttt{CalculatedRoute}, zawierający długość trasy oraz jej przebieg w postaci obiektu \texttt{LineString} z biblioteki \texttt{NetTopologySuite}.
+
+\begin{lstlisting}[label=list:routeCalcRecords,caption=Rekordy wykorzystywane do wyznaczania trasy,style=sharpcstyle]
+public record RouteLengthCalculationRequest
+{
+    public required Point Start { get; init; }
+    public required Point End { get; init; }
+}
+
+public record CalculatedRoute
+{
+    public required double Distance { get; init; }
+    public required LineString Path { get; init; }
+}
+\end{lstlisting}
+
+Podobnie jak w przypadku algorytmu doboru tras do pasażerów, algorytm musiał zostać zaimplementowany poprzez zapytanie SQL.
+Pierwsza część zapytania SQL jest bardzo podobna do tej wykorzystywanej w algorytmie doboru tras do pasażerów. 
+Przygotowuje ona zbiór wierzchołków grafu drogowego oraz wybiera wierzchołki grafu najbliższe punktowi początkowemu i końcowemu trasy.
+Podobny sposób przygotowania wierzchołków i wyboru najbliższych punktów przedstawiono wcześniej na listingu \ref{list:sqlClosestNodes}.
+Warto wspomnieć, iż parametr \texttt{directed} w zapytaniu SQL jest oznaczony tutaj jako \texttt{true}. Graf jest wtedy traktowany jako skierowany.
+Kierowca porusza się po drodze samochodem, więc w przeciwieństwie do pieszego, algorytm musi uwzględniać kierunek ruchu na drogach.
+Różnica zaczyna się w dalszej części zapytania. 
+Tutaj następuje numerowanie krawędzi oraz przygotowanie punktów składających się na trasę, a następnie wyznaczenie całkowitej długości trasy i jej przebiegu.
+
+Po wybraniu wierzchołków początkowego i końcowego funkcja \texttt{pgr\_dijkstra} wyznacza ścieżkę o najmniejszej sumie kosztów krawędzi.
+W zależności od kierunku krawędzi wykorzystywana jest wartość \texttt{cost} lub \texttt{reverse\_cost}.
+Wynik funkcji jest łączony z tabelą \texttt{ds\_2po\_4pgr}, aby pobrać długość i geometrię poszczególnych odcinków. 
+Jeżeli odcinek jest pokonywany przeciwnie do kierunku zapisu jego geometrii, funkcja \texttt{ST\_Reverse} odwraca kolejność punktów.
+\begin{lstlisting}[label=list:sqlRoutingEdges,caption=Wyznaczenie najlepszej trasy i przygotowanie wyniku,style=sqlstyle]
+edges AS (
+    SELECT
+        path.seq,
+        road.km,
+        CASE
+            WHEN path.node = road.source THEN road.geom_way
+            ELSE ST_Reverse(road.geom_way)
+        END AS geom
+    FROM endpoints
+    CROSS JOIN LATERAL pgr_dijkstra(
+        'SELECT id, source, target, cost, reverse_cost FROM public.ds_2po_4pgr',
+        endpoints.start_vid,
+        endpoints.end_vid,
+        directed := true
+    ) AS path
+    JOIN public.ds_2po_4pgr AS road ON road.id = path.edge
+),
+\end{lstlisting}
+
+Krawędzie trasy są numerowane zgodnie z kolejnością ich występowania w ścieżce. 
+Funkcja \texttt{ST\_DumpPoints} rozbija geometrię każdego odcinka na punkty. 
+Punkty początkowe każdej krawędzi z wyłączeniem pierwszej są pomijane. 
+Zapobiega to dwukrotnemu uwzględnieniu tych punktów w końcowej geometrii trasy.
+Ostatnia część zapytania sumuje wartości kolumny \texttt{km} dla wyznaczonych krawędzi, otrzymując długość trasy. 
+Funkcja \texttt{ST\_MakeLine} łączy punkty w linię, zachowując kolejność krawędzi i punktów wewnątrz każdej z nich.
+Warunek \texttt{EXISTS} powoduje, że wynik jest zwracany tylko wtedy, gdy wyznaczono co najmniej jedną krawędź.
+\begin{lstlisting}[label=list:sqlRoutingFinish,caption=Wyznaczenie najlepszej trasy i przygotowanie wyniku,style=sqlstyle]
+numbered_edges AS (
+        SELECT *,
+                row_number() OVER (ORDER BY seq) AS edge_number
+        FROM edges
+    ),
+points AS (
+    SELECT
+        edge.seq,
+        point.path AS point_order,
+        point.geom
+    FROM numbered_edges AS edge
+    CROSS JOIN LATERAL ST_DumpPoints(edge.geom) AS point
+    WHERE edge.edge_number = 1 OR point.path[1] > 1
+)
+SELECT
+    (SELECT SUM(km) FROM edges) AS "Distance",
+    (SELECT ST_MakeLine(geom ORDER BY seq, point_order)
+        FROM points) AS "Path"
+WHERE EXISTS (SELECT 1 FROM edges)
+\end{lstlisting}
+Wynik zostaje zmapowany na obiekt \texttt{CalculatedRoute}. 
+Jeśli obliczanie trasy się nie udało i w miejscu obiektu jest \texttt{null}, metoda zwraca wyjątek \texttt{RouteCalculationException}.

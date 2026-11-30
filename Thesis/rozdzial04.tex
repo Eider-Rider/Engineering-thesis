@@ -208,6 +208,7 @@ Eider-Rider.Core.Common
 \subsection{Warstwa uwierzytelniania i autoryzacji}
 Obsługa tokenów JWT oraz odświeżających, podobnie jak ich weryfikacja, realizowana jest za pomocą serwisów \texttt{TokenService} oraz \texttt{RefreshTokenService}.
 Klasa \texttt{JwtSettings} zawiera ustawienia konfiguracyjne związane z tokenami JWT, takie jak klucz podpisu cyfrowego, czas ważności tokenu oraz inne parametry do generowania i weryfikacji tokenów.
+Warto wspomnieć, iż hasła użytkowników są przechowywane w postaci skrótów kryptograficznych szyfrowanych za pomocą algorytmu \texttt{PBKDF2} \cite{ASP_NET_CORE_SECURITY}.
 Struktura projektu \texttt{Eider-Rider.Core.Auth} przedstawiono na listingu \ref{list:authStructure}.
 
 \begin{lstlisting}[label=list:authStructure,caption=Struktura projektu uwierzytelniania,style=folderview]
@@ -288,11 +289,11 @@ Eider-Rider.Persistence
         \-- LocationModel.cs
 \end{lstlisting}
 
-Na podstawie zdefiniowanych encji w projekcie \texttt{Eider-Rider.Persistence} stworzono diagram relacji klas encji przedstawiony na rysunku \ref{fig:entity-class-diagram}.
+Na podstawie zdefiniowanych encji w projekcie \texttt{Eider-Rider.Persistence} stworzono diagram związków klas encji przedstawiony na rysunku \ref{fig:entity-class-diagram}.
 \begin{figure}[h]
 	\centering
-	\includegraphics[width=\linewidth]{rys04/CLASS_ER-v2.drawio.pdf}
-	\caption{Diagram relacji klas encji}
+	\includegraphics[width=\linewidth]{rys04/CLASS_ER-v2_coupled.pdf}
+	\caption{Diagram związków klas encji}
 	\label{fig:entity-class-diagram}
 \end{figure}
 
@@ -469,22 +470,14 @@ Ostatnia, trzecia ikona na pasku narzędzi odpowiada za zarządzanie trasami kie
 Na liście tras możliwe jest ich odwołanie. Po wejściu w panel rekomendacji pojawia się widok z mapą przedstawiającą sugerowaną trasę oraz kalkulator kosztów przejazdu. 
 Bierze on pod uwagę dystans do przebycia, spalanie, cenę paliwa oraz liczbę osób w samochodzie.
 % TO DO: proszę poprawić, by rysunki składające się z części wyglądały tak jak w rozdziale 3 (caption z a) .. b) ...)
+% DONE: poprawione
 \begin{figure}[h]
   \centering
-  \begin{minipage}[t]{0.475\textwidth}
-    \centering
-    \includegraphics[width=\linewidth,height=0.475\textheight,keepaspectratio]{rys04/Driver_routes_view_cropped.png}
-
-    (a) Widok tras kierowcy
-  \end{minipage}
-  \hfill
-  \begin{minipage}[t]{0.475\textwidth}
-    \centering
-    \includegraphics[width=\linewidth,height=0.475\textheight,keepaspectratio]{rys04/Driver_route_details_view_cropped.png}
-
-    (b) Widok przebiegu trasy i kalkulatora
-  \end{minipage}
-  \caption{Widoki tras i ich detali.}
+  \begin{tabular}{ll}
+    a) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.45]{rys04/Driver_routes_view_cropped.png}}} &
+    b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.45]{rys04/Driver_route_details_view_cropped.png}}}
+  \end{tabular}
+  \caption{Widoki tras i ich detali: a) widok tras kierowcy, b) widok przebiegu trasy i kalkulatora.}
   \label{fig:impl_driver_routes}
 \end{figure}
 

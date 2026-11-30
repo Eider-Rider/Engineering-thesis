@@ -1,11 +1,281 @@
-\chapter{Wdrożenie i testy}
-\section{Wdrożenie}
-\subsection{Wymagania systemowe i konfiguracja środowiska}
-\subsection{Wdrożenie bazy danych i REST API}
-\subsection{Wdrożenie aplikacji internetowej}
-\subsection{Uruchomienie aplikacji}
+\chapter{Testy i wdrożenie}
 \section{Testy}
+W celu przeprowadzenia testów aplikacji, konieczne było stworzenie dodatkowego projektu o nazwie \texttt{Eider-Rider.Tests}. 
+Zawiera on testy jednostkowe oraz integracyjne. Zostały one zrealizowane przy użyciu framework'a \texttt{xUnit.v3} w wersji \texttt{4.0.3}. 
+Testy akceptacyjne znajdują się w projekcie \texttt{Eider-Rider.App}, użyto do tego \texttt{Selenium WebDriver}.
+Strukturę projektu z testami przedstawiono na listingu \ref{list:testStructure}
+
+\begin{lstlisting}[label=list:testStructure,caption=Struktura projektu z testami,style=folderview]
+Eider-Rider.Tests
+|-- Acceptance
+|   |--CreateRouteTest.cs
+|   \--LoginTest.cs
+|-- Auth
+|   |-- RefreshTokenServiceTests.cs
+|   \-- TokenServiceTests.cs
+|-- Cars
+|   \-- CarHandlerTests.cs
+|-- CoreTestData.cs
+|-- IdentityTestServices.cs
+|-- Integration
+|   |-- ApiEndpointTests.cs
+|   \-- ApiFactory.cs
+|-- Reservations
+|   |-- ReservationHandlerTests.cs
+|   \-- UpdateReservationCommandHandlerTests.cs
+|-- Routes
+|   |-- GetMatchedRouteQueryHandlerTests.cs
+|   \-- RouteHandlerTests.cs
+|-- TestDbContextFactory.cs
+\-- Users
+    |-- GetUserByIdQueryHandlerTests.cs
+    \-- UserCommandHandlerTests.cs
+\end{lstlisting}
+
+\begin{table}[htb]
+\small
+\centering
+\caption{Struktura projektu testowego}
+\label{tab:pliki-testow}
+\begin{tabularx}{\linewidth}{|l|X|} \hline
+Plik lub folder & Opis \\ \hline\hline
+\texttt{Acceptance/}
+& Testy akceptacyjne logowania i tworzenia trasy. \\ \hline
+\texttt{Auth/}
+& Testy jednostkowe mechanizmów uwierzytelniania i obsługi tokenów. \\ \hline
+\texttt{Cars/}
+& Testy jednostkowe obsługi pojazdów. \\ \hline
+\texttt{Reservations/}
+& Testy jednostkowe obsługi rezerwacji i ich aktualizacji. \\ \hline
+\texttt{Routes/}
+& Testy jednostkowe obsługi tras i wyszukiwania dopasowanych tras. \\ \hline
+\texttt{Users/}
+& Testy jednostkowe funkcji dotyczących użytkowników. \\ \hline
+\texttt{Integration/}
+& Testy integracyjne API oraz fabrykę środowiska testowego. \\ \hline
+\texttt{ApiEndpointTests.cs}
+& Sprawdza działanie punktów końcowych API, w tym autoryzację, role i operacje dotyczące użytkowników, pojazdów, rezerwacji oraz tras. \\ \hline
+\texttt{ApiFactory.cs}
+& Tworzy testowy serwer API z bazą w pamięci, konfiguracją uwierzytelniania i klientami HTTP, także z tokenem użytkownika. \\ \hline
+\texttt{TestDbContextFactory.cs}
+& Tworzy kontekst bazy danych oparty na osobnej, tymczasowej bazie w pamięci. \\ \hline
+\texttt{IdentityTestServices.cs}
+& Konfiguruje usługi ASP.NET Core Identity w kontenerze testowym i udostępnia testową usługę tokenów. \\ \hline
+\texttt{CoreTestData.cs}
+& Zawiera metody tworzące dane testowe takie jak użytkownicy, trasy, rezerwacje, pojazdy i punkty geograficzne. \\ \hline
+\end{tabularx}
+\end{table}
+
 \subsection{Testy jednostkowe}
+Zakres testów jednostkowych opisano krótko w tabeli \ref{tab:unit_tests_scenarios}.
+\begin{table}[htb]
+\small
+\centering
+\caption{Scenariusze testów jednostkowych}
+\label{tab:unit_tests_scenarios}
+\begin{tabularx}{\linewidth}{|l|X|} \hline
+Scenariusz & Opis \\ \hline\hline
+Generowanie tokenów
+& Weryfikacja poprawności tokenu dostępu i jego danych oraz unikalność i terminy ważności tokenów odświeżających. \\ \hline
+Obsługa tokenów odświeżających
+& Odnajdywanie użytkownika dla ważnego tokenu, odrzucanie tokenów nieznanych lub wygasłych oraz wydawanie nowego tokenu. \\ \hline
+Zarządzanie samochodem
+& Tworzenie i aktualizowanie danych samochodu, pobieranie go po identyfikatorze kierowcy (Guid) lub trasy oraz sprawdzenie przypadku, gdy kierowca nie posiada samochodu. \\ \hline
+Tworzenie i usuwanie rezerwacji
+& Tworzenie rezerwacji ze statusem oczekującym, obsługa nieistniejącej trasy oraz usuwanie rezerwacji z uwzględnieniem jej właściciela. \\ \hline
+Pobieranie rezerwacji
+& Filtrowanie rezerwacji według pasażera, trasy i kierowcy oraz ukrywanie numeru telefonu kierowcy aż do zaakceptowania przez niego rezerwacji. \\ \hline
+Aktualizacja rezerwacji
+& Sprawdzenie uprawnień kierowcy, obecności samochodu i dostępności miejsc, a także poprawnej zmiany statusu i punktów odbioru oraz docelowego. \\ \hline
+Pobieranie i usuwanie tras
+& Pobieranie tras oraz ich współrzędnych, obsługa nieistniejącej trasy i sprawdzenie możliwości jej usunięcia tylko przez właściciela. \\ \hline
+Dopasowywanie tras
+& Przekazanie zapytania i tokenu anulowania do usługi dopasowującej trasy. \\ \hline
+Obsługa użytkowników
+& Pobieranie danych profilu oraz obsługi przypadku, gdy użytkownik o podanym identyfikatorze nie istnieje. \\ \hline
+Rejestracja i logowanie
+& Utworzenie konta z przypisaną rolą i tokenami, poprawne logowanie oraz odrzucanie nieistniejącego użytkownika i błędnego hasła. \\ \hline
+Odświeżanie tokenów w procesie uwierzytelniania
+& Odrzucanie nieprawidłowego tokenu lub tokenu przypisanego do nieistniejącego użytkownika oraz wydawanie nowych tokenów dla poprawnego użytkownika. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{lstlisting}[label=list:unitTestExample,caption=Przykład testu jednostkowego,style=sharpcstyle]
+[Fact]
+    public async Task CreateReservation_ThrowsWhenRouteDoesNotExist()
+    {
+        // Przygotowanie danych testowych
+        await using var dbContext = TestDbContextFactory.Create();
+        var handler = new CreateReservationCommandHandler(dbContext);
+
+        // Wywołanie testowanej metody i sprawdzenie, czy rzuca odpowiedni wyjątek
+        await Assert.ThrowsAsync<EntityNotFoundException>(() => handler.Handle(new CreateReservationCommand
+        {
+            [...]
+        }, CancellationToken.None));
+
+        // Sprawdzenie, czy w bazie danych nie została dodana żadna rezerwacja
+        Assert.Empty(await dbContext.Reservations.ToListAsync());
+    }
+\end{lstlisting}
+
 \subsection{Testy integracyjne}
+Testy integracyjne objęły przypadki opisane w tabeli \ref{tab:integration_tests_scenarios}.
+
+\begin{table}[htb]
+\small
+\centering
+\caption{Scenariusze testów integracyjnych}
+\label{tab:integration_tests_scenarios}
+\begin{tabularx}{\linewidth}{|l|X|} \hline
+Scenariusz & Opis \\ \hline\hline
+Autoryzacja punktów końcowych
+& Weryfikacja odrzucania żądań anonimowych i nieprawidłowych tokenów oraz blokowania użytkowników z niewłaściwą rolą. \\ \hline
+Zarządzanie samochodem
+& Sprawdzenie pobierania, tworzenia i aktualizowania samochodu kierowcy oraz braku dostępu do niego dla innych kierowców. \\ \hline
+Walidacja danych samochodu
+& Weryfikacja odrzucania żądania utworzenia samochodu, gdy brakuje wymaganych pól. \\ \hline
+Obsługa rezerwacji
+& Sprawdzenie tworzenia rezerwacji przez pasażera, jej widoczności oraz ochrony danych przed dostępem nieuprawnionych użytkowników. \\ \hline
+Aktualizacja rezerwacji
+& Weryfikacja poprawności statusu rezerwacji, uprawnień kierowcy oraz dostępności miejsc. \\ \hline
+Akceptacja rezerwacji bez samochodu
+& Sprawdzenie, czy kierowca bez przypisanego samochodu może zaakceptować rezerwację. \\ \hline
+Usuwanie trasy
+& Weryfikacja, że trasę może usunąć wyłącznie kierowca będący jej właścicielem. \\ \hline
+Rejestracja i logowanie
+& Sprawdzenie rejestracji użytkownika, logowania oraz dostępu do profilu z użyciem tokenu uwierzytelniającego. \\ \hline
+Odświeżanie tokenów
+& Weryfikacja wydawania nowego zestawu tokenów oraz możliwości dalszego korzystania z chronionego punktu końcowego. \\ \hline
+\end{tabularx}
+\end{table}
+Wynik analizy pokrycia kluczowych klas projektu testami jednostkowymi i integracyjnymi przedstawiono na rysunku \ref{fig:test_coverage}.
+\begin{figure}[htb]
+	\centering
+	\includegraphics[width=0.8\linewidth]{rys05/Test_coverage.png}
+	\caption{Wynik testów}
+	\label{fig:test_coverage}
+\end{figure}
 \subsection{Testy akceptacyjne}
-\subsection{Testy wydajnościowe}
+Testy akceptacyjne zostały wykonane za pomocą \emph{Selenium IDE} w wersji \texttt{4.1.0}. 
+Nagrano ręczne wykonanie testu, po czym wyeksportowano go do kodu w \texttt{C\#} i zapisano w folderze \texttt{Acceptance} projektu \texttt{Eider-Rider.Tests}.
+\texttt{Selenium WebDriver} pozwolił jedynie na automatyzację testów logowania oraz tworzenia trasy. 
+Testowanie niektórych elementów interfejsu nie jest możliwe ze względu na ograniczenia narzędzia. 
+Przy wybieraniu elementów na górnym pasku pojawiały się błędy. 
+Testy akceptacyjne znajdowania trasy, aktualizacji danych samochodu oraz wyznaczenia optymalnej trasy wykonano ręcznie. 
+Obejmowały one sprawdzenie poprawności wyświetlanych danych oraz weryfikację stanu bazy danych przed i po wykonaniu akcji.
+Środowiskiem testów była przeglądarka \texttt{Chromium} w wersji \texttt{158.0.8127.88}.
+
+Po uruchomieniu projektu \texttt{Eider-Rider.Tests} w konsoli wypisany został wynik wykonania testów przedstawiony na listingu \ref{list:testOutput}.
+\begin{lstlisting}[label=list:testOutput,caption=Wynik uruchomienia testów,style=folderView]
+  Finished:    Eider-Rider.Tests (ID = '[...]')
+=== TEST EXECUTION SUMMARY ===
+   Eider-Rider.Tests  Total: 42, Errors: 0, Failed: 0, Skipped: 0, Not Run: 0, Time: 5.663s
+\end{lstlisting}
+
+Przykładowe wykonanie testu akceptacyjnego sprawdzającego poprawność działania funkcji zmiany danych samochodu zaprezentowano poniżej.
+Na początku należało napisać zapytanie SQL do bazy danych, które pozwoliłoby sprawdzić aktualne dane samochodu administratora.
+\begin{lstlisting}[label=list:sqlCarDataCheck,caption=Zapytanie SQL sprawdzające dane samochodu administratora,style=sqlstyle]
+SELECT * FROM "Cars" 
+WHERE "DriverId" = (
+    SELECT "Id" FROM "AspNetUsers" WHERE "UserName" = 'admin'
+)
+\end{lstlisting}
+Wynik zapytania przed aktualizacją danych samochodu przedstawiono na listingu \ref{list:sqlResultBeforeCarUpdate}.
+\begin{lstlisting}[label=list:sqlResultBeforeCarUpdate,caption=Wynik zapytania \ref{list:sqlCarDataCheck} przed aktualizacją danych samochodu,style=json-style]
+Name: "Ford Focus"
+Seats: "3"
+FuelConsumption: "5.5"
+RegistrationNumber: "DBL-JKL3"
+[...]
+UpdatedAt: 2026-11-24 22:49:42.717868 +00:00
+\end{lstlisting}
+Po wykonaniu odpowiednich kroków, czyli zalogowaniu się na konto administratora, otwarciu widoku edycji danych samochodu i dokonaniu zmian, ponowienie wykonano zapytanie \ref{list:sqlCarDataCheck}.
+Wynik zapytania SQL przedstawiono na listingu \ref{list:sqlResultAfterCarUpdate}.
+\begin{lstlisting}[label=list:sqlResultAfterCarUpdate,caption=Wynik zapytania \ref{list:sqlCarDataCheck} po aktualizacji danych samochodu,style=json-style]
+Name: "Mazda 3"
+Seats: "4"
+FuelConsumption: "6.5"
+RegistrationNumber: "PLE-2KDR"
+[...]
+UpdatedAt: 2026-11-24 22:51:12.414905 +00:00
+\end{lstlisting}
+Zmiana danych powiodła się. Dane samochodu się zmieniły, a pole \texttt{UpdatedAt} zmieniło swoją wartość, odzwierciedlając czas ostatniej aktualizacji.
+\section{Wdrożenie}
+W tej sekcji opisano proces uruchomienia aplikacji na środowisku lokalnym. 
+Sprecyzowane zostały wymagania systemowe, konfiguracja środowiska oraz kroki niezbędne do wdrożenia bazy danych, REST API i aplikacji internetowej.
+\subsection{Wymagania systemowe i konfiguracja środowiska}
+Aplikacja internetowa, serwer oraz baza danych były uruchamiane oraz testowane na procesorze w architekturze \texttt{x86\_64} oraz systemie operacyjnym z rodziny Linux. 
+Dzięki temu, że \texttt{ASP.NET} jest wieloplatformowy, serwer może być uruchomiony na różnych systemach operacyjnych i rodzajach architektury procesora.
+Wymagane jest tylko posiadanie odpowiedniego środowiska uruchomieniowego CLR (ang.~\emph{Common Language Runtime}) zawartego w każdym SDK (ang.~\emph{Software Development Kit}) \texttt{.NET}.
+Aby je uruchomić, wymagane jest zainstalowanie narzędzi w wersjach nie starszych niż tych opisanych w tabeli \ref{tab:requiredTools}.
+\begin{table}[htb]
+\small
+\centering
+\caption{Rekomendowane wersje oprogramowania}
+\label{tab:requiredTools}
+\begin{tabularx}{\linewidth}{|l|X|l|} \hline
+Nazwa & Opis & Wersja \\ \hline\hline
+\texttt{PostgreSQL}
+& Relacyjny system zarządzania bazą danych wykorzystywany przez aplikację. & \texttt{18.6} \\ \hline
+\texttt{PostGIS}
+& Rozszerzenie PostgreSQL zapewniające obsługę danych przestrzennych. & \texttt{3.6} \\ \hline
+\texttt{pgRouting}
+& Rozszerzenie PostgreSQL/PostGIS udostępniające funkcje i algorytmy wykorzystywane do doboru tras. & \texttt{4.0.1} \\ \hline
+\texttt{osm2po}
+& Narzędzie przetwarzające dane drogowe z OpenStreetMap do postaci grafowej używanego przez pgRouting. & \texttt{5.5.14} \\ \hline
+\texttt{.NET SDK}
+& Zestaw narzędzi wymagany do skompilowania i uruchomienia serwera. & \texttt{10.0} \\ \hline
+\texttt{Node.js}
+& Środowisko uruchomieniowe potrzebne do pracy z aplikacją internetową. & \texttt{22} \\ \hline
+\texttt{npm}
+& Menedżer pakietów służący do instalowania zależności i uruchamiania skryptów frontendu. & \texttt{12.2.2} \\ \hline
+\texttt{Git}
+& System kontroli wersji do pobrania kodu źródłowego projektu. & \texttt{2.56} \\ \hline
+\end{tabularx}
+\end{table}
+Narzędzie \texttt{osm2po} jest wymagane tylko w przypadku potrzeby zwiększenia zakresu danych przestrzennych wykorzystywanych przez aplikację. 
+Należy wtedy pobrać dane drogowe ze strony \emph{GeoFabrik} \cite{GEOFABRIK_EUROPE} i przetworzyć je za pomocą tego narzędzia. 
+W przypadku braku takiej potrzeby, repozytorium zawiera w sobie gotowy plik z danymi dróg województwa dolnośląskiego, który wystarczy tylko załadować do bazy danych.
+\subsection{Wdrożenie bazy danych i REST API}
+Po zainstalowaniu odpowiednich narzędzi, serwer można uruchomić za pomocą poleceń pokazanych na listingu \ref{list:buildAndStartServer}.
+\begin{lstlisting}[label=list:buildAndStartServer,caption=Zbudowanie i uruchomienie serwera,style=folderView]
+dotnet build
+dotnet run --project Eider-Rider.Api
+\end{lstlisting}
+Polecenia te odpowiadają za zbudowanie projektu oraz uruchomienie serwera aplikacji. Tworzą one automatycznie dane testowe w bazie danych.
+W wypadku, gdy baza danych nie zawiera odpowiednich rozszerzeń, uruchomienie aplikacji nie powiedzie się. 
+Należy wtedy wykonać polecenia SQL pokazane na listingu \ref{list:sqlExtensions}.
+\begin{lstlisting}[label=list:sqlExtensions,caption=Tworzenie rozszerzeń w bazie danych,style=sqlstyle]
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgrouting;
+\end{lstlisting}
+Przed przystąpieniem do użytkowania aplikacji należy również wczytać dane dróg do bazy danych poleceniem jak na listingu \ref{list:loadRoadData}.
+W miejscu \texttt{<path-to-file>} należy podać ścieżkę do pliku SQL zawierającego dane dróg.
+\begin{lstlisting}[label=list:loadRoadData,caption=Wczytywanie danych dróg do bazy danych,style=folderView]
+psql -v ON_ERROR_STOP=1 \
+  -h localhost -p 5432 -U postgres -d EiderRider -W \
+  -f <path-to-file>/ds_2po_4pgr.sql
+\end{lstlisting}
+\subsection{Wdrożenie aplikacji internetowej}
+Uruchomienie aplikacji internetowej wymaga jedynie zainstalowania zależności za pomocą \texttt{npm} i uruchomienia samej aplikacji.
+Polecenia pokazane na listingu \ref{list:npmCommands} należy wykonać w katalogu głównym \texttt{Eider-Rider.App}.
+\begin{lstlisting}[label=list:npmCommands,caption=Instalacja zależności i uruchomienie aplikacji internetowej,style=folderView]
+npm install
+npm run dev
+\end{lstlisting}
+Po wykonaniu tych poleceń w konsoli powinny pojawić się informacje o instalacji pakietów oraz uruchomieniu aplikacji internetowej.
+Wynik uruchomienia aplikacji powinien wyglądać podobnie do tego na listingu \ref{list:npmRunResult}:
+\begin{lstlisting}[label=list:npmRunResult,caption=Przykładowy wynik uruchomienia aplikacji internetowej,style=folderView]
+npm notice run eider-rider.app@0.0.0 dev
+npm notice run vite
+
+  VITE v7.3.7  ready in 120 ms
+
+  ->  Local:   http://localhost:5173/
+  ->  Network: use --host to expose
+  ->  press h + enter to show help
+
+\end{lstlisting}
+Dostęp do aplikacji jest możliwy przez większość przeglądarek internetowych pod adresem \texttt{http://localhost:5173/}.
+Po wejściu na stronę można korzystać z oferowanych funkcji.

@@ -24,7 +24,7 @@ b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.15]{rys02/BlaBlaCar1.png}}}
 Podobnie jak BlaBlaCar, umożliwia użytkownikom oferowanie i wyszukiwanie przejazdów, obliczanie kosztów i zarządzanie rezerwacjami na przejazdy. 
 Jednakże, w przeciwieństwie do BlaBlaCar, InOneCar nie pobiera opłat za korzystanie z usług.
 Problemem tej platformy jest brak swobody w oferowaniu przejazdów. Kierowcy mogą oferować przejazdy wyłącznie na trasach, które zostały wcześniej zdefiniowane
-przez administratorów systemu. Jak wspomniano we wstępie, kryterium stworzenia ,,korytarza'' jest wystarczająca liczba zgłoszeń kierowców i pasażerów na danej trasie. 
+przez administratorów systemu. Jak wspomniano we wstępie, kryterium stworzenia ,,korytarza'' jest wystarczająca liczba zgłoszeń kierowców i~pasażerów na danej trasie. 
 W przypadku braku wystarczającej liczby zgłoszeń, kierowcy nie mogą oferować przejazdów na tej trasie. Zdecydowanie ogranicza to swobodę kierowców w oferowaniu przejazdów
 na mało popularnych trasach, co pogarsza sytuację wykluczenia komunikacyjnego w mniejszych miejscowościach.
 Przykładowe ekrany aplikacji inOneCar przedstawiono na rysunku~\ref{fig:inonecar-screens}.
@@ -33,7 +33,7 @@ Przykładowe ekrany aplikacji inOneCar przedstawiono na rysunku~\ref{fig:inoneca
 \centering
 \begin{tabular}{ll}
 a) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.15]{rys02/InOneCar1.png}}} & 
-b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.15]{rys02/InOneCar2.png}}}}
+b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.15]{rys02/InOneCar2.png}}}
 \end{tabular}
   \caption{Ekrany aplikacji inOneCar: a) lista nadchodzących przejazdów, b) komunikat o niedostępności usługi na danym obszarze \cite{InOneCarApp}.}
   \label{fig:inonecar-screens}
@@ -44,7 +44,7 @@ b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.15]{rys02/InOneCar2.png}}}}
 Aby określić funkcjonalności, jakie powinien oferować projektowany system, w pierwszej kolejności zdefiniowano jego wymagania funkcjonalne i niefunkcjonalne. 
 Na ich podstawie opracowano diagram wymagań.
 \subsection{Wymagania funkcjonalne}
-Aplikacja powinna umożliwiać użytkownikom oferowanie i wyszukiwanie przejazdów oraz zarządzanie rezerwacjami na przejazdy. Użytkownicy korzystający z aplikacji mogą wystąpić w niej w dwóch rolach: kierowcy oraz pasażera. 
+Aplikacja powinna umożliwiać użytkownikom oferowanie i wyszukiwanie przejazdów oraz zarządzanie rezerwacjami na przejazdy. Użytkownicy korzystający z aplikacji mogą wystąpić w~niej w~dwóch rolach: kierowcy oraz pasażera. 
 
 Poza wyznaczeniem punktów startu i końca przejazdu oraz planowanej daty i godziny odjazdu, kierowca może przyjmować rezerwacje miejsc w swoim samochodzie od pasażerów.
 Aby ograniczyć liczbę rezerwacji, jaką kierowca może zaakceptować na daną ofertę przejazdu, kierowca musi podać liczbę wolnych miejsc w aucie. 
@@ -54,7 +54,7 @@ numer rejestracyjny oraz uśrednione spalanie paliwa, wykorzystywane do propozyc
 Sam pasażer, podobnie jak kierowca, określa punkt na mapie i promień, wokół którego ma być wyszukiwana oferta przejazdu, punkt docelowy, oraz planowaną datę odjazdu.
 Aplikacja znajduje najlepiej dopasowaną ofertę przejazdu, a następnie pozwala pasażerowi na dokonanie rezerwacji miejsca w samochodzie kierowcy.
 Po złożeniu rezerwacji, kierowca może ją zaakceptować lub odrzucić. W obu przypadkach, pasażer widzi aktualny status swojej rezerwacji w aplikacji. 
-W przypadku akceptacji rezerwacji, pasażer otrzymuje dane kontaktowe do kierowcy.
+W~przypadku akceptacji rezerwacji, pasażer otrzymuje dane kontaktowe do kierowcy.
 
 % TO DO: to nie jest diagram wymagań SysML tylko jakiś wariant diagramu przypadków użycia !!!!!!
 % Proszę poczytać czym jest "requirements diagram" w SysML - by nie zrobić grubego błędu na egzaminie
@@ -87,11 +87,11 @@ Diagram wymagań systemu jest jedynie poglądowym zestawem funkcji oferowanymi p
 
     \item Środowisko testowe ma zapewniać co najmniej 2 rdzenie procesora oraz 4\,GB pamięci RAM dla serwera aplikacji i bazy danych.
 
-    \item System ma działać w architekturze klient-serwer. Komunikacja pomiędzy klientem a serwerem ma odbywać się za pośrednictwem API wykorzystującego protokół HTTPS.
+    \item System ma działać w architekturze klient-serwer. Komunikacja pomiędzy klientem a~serwerem ma odbywać się za pośrednictwem API wykorzystującego protokół HTTPS.
 
     \item Dane aplikacji mają być przechowywane w relacyjnej bazie danych, a dostęp do nich ma odbywać się za pośrednictwem warstwy persystencji wykorzystującej mapowanie obiektowo-relacyjne (ORM).
 
-    \item Dostęp do poszczególnych funkcji ma być chroniony za pomocą tokenów JWT. System ma weryfikować tożsamość użytkownika oraz jego uprawnienia.
+	\item Dostęp do poszczególnych funkcji ma być chroniony za pomocą tokenów JWT \cite{JWT_SOURCE}. System ma weryfikować tożsamość użytkownika oraz jego uprawnienia.
 
     \item Aplikacja internetowa ma być dostępna poprzez najpopularniejsze dostępne przeglądarki internetowe (np.\ Chrome, Firefox).
 \end{enumerate}
@@ -100,14 +100,13 @@ Diagram wymagań systemu jest jedynie poglądowym zestawem funkcji oferowanymi p
 Bazując na powyższych wymaganiach funkcjonalnych oraz niefunkcjonalnych, zaprojektowano architekturę systemu, koncepcyjny model bazy danych oraz makiety interfejsu graficznego.
 \subsection{Architektura i projekt systemu}
 System zaprojektowano w oparciu o architekturę klient-serwer, w której aplikacja internetowa pełni rolę klienta HTTP, a serwer obsługuje logikę biznesową i przechowuje dane w bazie danych.
-Sam serwer został podzielony na kilka modułów, z których każdy odpowiada za określoną funkcjonalność systemu.
+Sam serwer został podzielony na kilka modułów, z których każdy odpowiada za określoną funkcjonalność systemu \cite{CLEAN_ARCHITECTURE}.
 
-% TODO: dodać JWT do słownika i ew. poprawić opis w tekście
 Wszystkie zapytania klienta HTTP do autoryzowanych punktów końcowych są uwierzytelniane za pomocą JWT (ang.~\emph{JSON Web Token}), 
 który weryfikuje tożsamość użytkownika i jego uprawnienia do korzystania z wymaganych funkcji.
 
 Pomiędzy modułem \texttt{API} a modułem logiki biznesowej \texttt{Core} znajduje się mediator, który ma na celu zmniejszenie sprzężenia między tymi modułami.
-Mediator jest odpowiedzialny za przekazywanie żądań od punktów końcowych API do odpowiednich funkcji logiki biznesowej, a także za zwracanie wyników z powrotem do klienta.
+Mediator jest odpowiedzialny za przekazywanie żądań od punktów końcowych API do odpowiednich funkcji logiki biznesowej, a~także za zwracanie wyników z powrotem do klienta.
 Moduł Core zawiera wszystkie funkcje logiki biznesowej i serwisy, które są wykorzystywane przez kontrolery API. 
 Posiada on 2 podmoduły: 
 % TO DO: proszę stosować czcionkę maszynową do kodu, nazw plików itp. (zalecenie było w szablonie pracy!!!)
@@ -119,10 +118,7 @@ Posiada on 2 podmoduły:
 
 Komunikacja z bazą danych odbywa się za pomocą klas zdefiniowanych w module \texttt{Persistence}.
 Głównym zadaniem tego modułu jest definiowanie oraz mapowanie obiektów na tabele w bazie danych, generowanie danych testowych i wykonywanie migracji bazy danych.
-% O szczegółach implementacji (bibliotekach, framework'u itp.) miałem zamiar napisać w rozdziale 3, 
-% stąd brak terminów typowo .NET'owych ani wzmianek o wybranych technologiach w tym rozdziale.
 
-% TO DO: przerysowałem diagram. Po polsku mówi się "uwierzytelnienie" a nie "autentykacja"
 \begin{figure}[h]
 	\centering
 	\includegraphics[scale=1]{rys02/Architecture_diagram_transparent-01}
@@ -130,20 +126,16 @@ Głównym zadaniem tego modułu jest definiowanie oraz mapowanie obiektów na ta
 	\label{fig:architecture-diagram}
 \end{figure}
 
-% TO DO: tutaj powinien pojawić się model konceptualny, a nie fizyczny. W produkcyjnym pisaniu kodu zanim zacznie się implementację trzeba rozpoznać co tak naprawdę będzie przetwarzane. Jednak często programiści, zwłaszcza ci, co korzystają z ORM, zaczynają od razu pisać klasy encji (bez głębszego refleksji po co i jak). Proszę się zastanowić, jak przeredagować poniższy tekst, by przyjął on formę "założeń", a nie "raportu z implementacji"
-% DONE: wstawiłem model konceptualny (źródła kodu w folderze z diagramem)
 \subsection{Model danych}
 Aby zrealizować wymagane funkcje systemu, zaprojektowano bazę danych, której model fizyczny przedstawiono na rysunku \ref{fig:entity-relationship-diagram}.
-Składa się ona z 7 tabel, które przechowują informacje o użytkownikach, tokenach odświeżania, pojazdach, trasach i rezerwacjach.
-Same encje oraz ich relacje zostały zdefiniowane w module \texttt{Persistence} za pomocą ORM (ang.~\emph{Object-Relational Mapper}).
+Składa się ona z 5 tabel, które przechowują informacje o użytkownikach, tokenach odświeżania, pojazdach, trasach i rezerwacjach.
+Same encje oraz ich związki zostały zdefiniowane w module \texttt{Persistence} za pomocą ORM (ang.~\emph{Object-Relational Mapper}).
 Dzięki mechanizmowi migracji, pozwala na automatyczne generowanie i aktualizowanie struktury tabel w bazie danych bezpośrednio na podstawie kodu źródłowego.
-% Tutaj będę miał pytanie na konsultacjach co do tabel generowanych automatycznie przez framework, których na razie nie ma w diagramie.
-% TO DO: rozumiem, że diagram zostanie przerysowany (nie wnikając w zawartość obecnego diagramu jest on za bardzo rozwleczony - marnowane jest za dużo przestrzeni)
-% DONE: Przerysowałem diagram
+
 \begin{figure}[h]
 	\centering
 	\includegraphics[scale=1]{rys02/Conceptual_model.pdf}
-	\caption{Diagram relacji encji w bazie danych}
+	\caption{Diagram związków encji w bazie danych}
 	\label{fig:entity-relationship-diagram}
 \end{figure}
 
@@ -159,7 +151,7 @@ Widok logowania pokazuje jedynie pola do wprowadzenia danych uwierzytelniającyc
 Po zalogowaniu, w zależności od roli użytkownika, jest on przekierowywany do odpowiedniego widoku interfejsu.
 Widok interfejsu pasażera przedstawiono na rysunku \ref{fig:passenger-view}, natomiast widok interfejsu kierowcy na rysunku \ref{fig:driver-view}.
 Widok pasażera może wyświetlić dwa pomniejsze widoki, ukazane na rysunku \ref{fig:passenger-mini-views}. 
-Pierwszy z nich wyświetla złożone rezerwacje, ich statusy, dane kierowcy oraz pozostałe ważne informacje, takie jak miejsce i czas odjazdu, pozwala on również na odwołanie rezerwacji.
+Pierwszy z~nich wyświetla złożone rezerwacje, ich statusy, dane kierowcy oraz pozostałe ważne informacje, takie jak miejsce i czas odjazdu, pozwala on również na odwołanie rezerwacji.
 Drugi służy do złożenia rezerwacji lub odrzucenia znalezionej trasy.
 W przypadku widoku kierowcy \ref{fig:driver-view}, może on pokazać 3 pomniejsze widoki, ukazane na rysunku \ref{fig:driver-mini-views}.
 Pierwszy pozwala na edycję oraz obejrzenie informacji o samochodzie. Drugi pozwala na zarządzanie trasami, w tym wyznaczenie jak najlepszej trasy.
