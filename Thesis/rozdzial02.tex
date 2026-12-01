@@ -101,6 +101,7 @@ Bazując na powyższych wymaganiach funkcjonalnych oraz niefunkcjonalnych, zapro
 \subsection{Architektura i projekt systemu}
 System zaprojektowano w oparciu o architekturę klient-serwer, w której aplikacja internetowa pełni rolę klienta HTTP, a serwer obsługuje logikę biznesową i przechowuje dane w bazie danych.
 Sam serwer został podzielony na kilka modułów realizujących określone funkcje systemu \cite{CLEAN_ARCHITECTURE}.
+Diagram architektury systemu przedstawiono na rysunku \ref{fig:system_architecture}.
 
 Wszystkie zapytania klienta HTTP do autoryzowanych punktów końcowych są uwierzytelniane za pomocą JWT (ang.~\emph{JSON Web Token}), 
 który weryfikuje tożsamość użytkownika i jego uprawnienia do korzystania z wymaganych funkcji.
