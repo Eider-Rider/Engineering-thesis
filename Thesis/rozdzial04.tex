@@ -209,7 +209,7 @@ Eider-Rider.Core.Common
 Obsługa tokenów JWT oraz odświeżających, podobnie jak ich weryfikacja, realizowana jest za pomocą serwisów \texttt{TokenService} oraz \texttt{RefreshTokenService}.
 Klasa \texttt{JwtSettings} zawiera ustawienia konfiguracyjne związane z tokenami JWT, takie jak klucz podpisu cyfrowego, czas ważności tokenu oraz inne parametry do generowania i weryfikacji tokenów.
 Warto wspomnieć, iż hasła użytkowników są przechowywane w postaci skrótów kryptograficznych szyfrowanych za pomocą algorytmu \texttt{PBKDF2} \cite{ASP_NET_CORE_SECURITY}.
-Struktura projektu \texttt{Eider-Rider.Core.Auth} przedstawiono na listingu \ref{list:authStructure}.
+Strukturę projektu \texttt{Eider-Rider.Core.Auth} przedstawiono na listingu \ref{list:authStructure}.
 
 \begin{lstlisting}[label=list:authStructure,caption=Struktura projektu uwierzytelniania,style=folderview,basicstyle=\ttfamily\tiny]
 Eider-Rider.Core.Auth
@@ -245,7 +245,6 @@ Same dane lokalizacyjne były pobrane ze strony \url{www.overpass-turbo.eu} za p
 (
   area["name"="powiat wrocławski"]["admin_level"="6"];
 )->.searchArea;
-
 node["addr:housenumber"](area.searchArea);
 
 out body 1000;
@@ -381,12 +380,34 @@ Plik & Opis \\ \hline\hline
 \end{tabularx}
 \end{table}
 
+% Przesunąłem ten fragment przed interfejs, bo zrzuty ekranów psuły układ stron
+\subsection{Integracja z REST API}
+\texttt{App.tsx} ,,opakowuje'' router w \texttt{AuthProvider}, który przechowuje token JWT oraz token odświeżania, pokazano to na listingu \ref{list:app_tsx}.
+Same żądania do API przechodzą przez \texttt{ApiClient}, który dołącza token do nagłówków żądań. 
+Gdy API zwróci kod błędu \texttt{401}, klient próbuje odświeżyć token przy użyciu tokena odświeżania i ponowić żądanie.
+\texttt{ProtectedRoute} używa \texttt{useAuth} do sprawdzenia, czy użytkownik jest zalogowany oraz czy posiada odpowiednie role na podstawie tokena JWT.
+Wszystkie ścieżki poszczególnych punktów końcowych znajdują się w pliku \texttt{Consts.ts}.
+\newpage
+\begin{lstlisting}[label=list:app_tsx,caption=Zawartość pliku App.tsx,style=JavaScriptStyle]
+[...]
+ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+        <ThemeProvider theme={theme}>
+            <AuthProvider>
+                <CssBaseline />
+                <RouterProvider router={routings} />
+            </AuthProvider>
+        </ThemeProvider>
+    </React.StrictMode>
+)
+\end{lstlisting}
+
 \subsection{Interfejs użytkownika}
 Makiety interfejsu użytkownika przedstawione na rysunkach opisanych w podsekcji \ref{subsec:ui-mockups} zostały w dużej mierze odzwierciedlone w rzeczywistości.
 Jedną z różnic jest to, że koszt trasy nie pokazuje się pasażerowi przy rezerwacji miejsca w samochodzie na przejazd. 
 Jest to dostępne z nowego panelu kierowcy, gdzie może on zobaczyć proponowaną przez system trasę. 
-W tym panelu znajduje się kalkulator kosztów przejazdu na osobę. 
-Funkcja ta została przeniesiona z dwóch powodów, pierwszym z nich jest to, że ceny paliwa mogą się różnić pomiędzy stacjami, a same koncerny paliwowe nie
+W~tym panelu znajduje się kalkulator kosztów przejazdu na osobę. 
+Funkcja ta została przeniesiona z~dwóch powodów, pierwszym z nich jest to, że ceny paliwa mogą się różnić pomiędzy stacjami, a~same koncerny paliwowe nie
 udostępniają publicznych API do pobierania aktualnych cen paliwa. 
 Drugim powodem jest to, że kierowca na danej trasie może mieć w samochodzie pasażera, który nie jest zarejestrowany w systemie, na przykład swojego kolegę z pracy lub członka rodziny.
 
@@ -414,8 +435,9 @@ Pokazano to na rysunku \ref{fig:impl_register_login}.
 
 Po zalogowaniu jako pasażer, pokazywana jest strona składająca się z mapy oraz panelu bocznego umożliwiającego doprecyzowanie kryteriów wyszukiwania tras jak na rysunku \ref{fig:impl_passenger_main_page}.
 W~przypadku znalezienia odpowiedniej trasy, wyświetlana jest informacja o niej, a na mapie pojawia się linia prosta łącząca punkt początkowy z punktem końcowym trasy. pokazano to na rysunku \ref{fig:impl_passenger_route_found_view}. 
+W~przypadku znalezienia odpowiedniej trasy, wyświetlana jest informacja o niej, a na mapie pojawia się linia prosta łącząca punkt początkowy z punktem końcowym trasy. pokazano to na rysunku \ref{fig:impl_passenger_route_found_view}. 
 Na pasku narzędzi na górze pojawia się ikona książki, po kliknięciu jej użytkownikowi wyświetlana jest lista jego rezerwacji oraz ich statusy.
-W przypadku zaakceptowanej przez kierowcę rezerwacji, pasażer otrzymuje również numer kontaktowy do kierowcy, co pokazano na rysunku \ref{fig:impl_passenger_reservation_confirmed_view}. 
+W~przypadku zaakceptowanej przez kierowcę rezerwacji, pasażer otrzymuje również numer kontaktowy do kierowcy, co pokazano na rysunku \ref{fig:impl_passenger_reservation_confirmed_view}. 
 \begin{figure}[htb]
 	\centering
 	\includegraphics[width=0.8\linewidth]{rys04/Passenger_view.png}
@@ -436,7 +458,6 @@ W przypadku zaakceptowanej przez kierowcę rezerwacji, pasażer otrzymuje równi
 	\caption{Widok rezerwacji po potwierdzeniu}
 	\label{fig:impl_passenger_reservation_confirmed_view}
 \end{figure}
-
 Strona kierowcy przedstawiona na rysunku \ref{fig:impl_driver_main_page_cropped} jest bardzo podobna do strony głównej pasażera.
 Różni się ona tym, że panel po lewej stronie mapy ma dodatkowe opcje związane z ustaleniem detali trasy, takich jak między innymi umowna nazwa puntu odbioru (np.\ Parking pod sklepem).
 \begin{figure}[htb]
@@ -446,28 +467,25 @@ Różni się ona tym, że panel po lewej stronie mapy ma dodatkowe opcje związa
 	\label{fig:impl_driver_main_page_cropped}
 \end{figure}
 Podobnie jak w przypadku strony pasażera, strona kierowcy posiada przycisk do przeglądania rezerwacji.
-Kierowca jednak ma możliwość wyświetlenia rezerwacji na jego oferty przejazdu oraz na zmianę statusów tych rezerwacji co pokazano na rysunku \ref{fig:impl_driver_reservations_view}.
+Kierowca jednak ma możliwość wyświetlenia rezerwacji na jego oferty przejazdu oraz na zmianę statusów tych rezerwacji co pokazano na rysunku \ref{fig:impl_driver_views} a).
 
 \begin{figure}[htb]
-	\centering
-	\includegraphics[width=0.55\linewidth]{rys04/Driver_reservations_view_cropped.png}
-	\caption{Widok rezerwacji na trasy kierowcy}
-	\label{fig:impl_driver_reservations_view}
+  \centering
+  \begin{tabular}{ll}
+    a) \vtop{\vskip-2ex\hbox{\includegraphics[width=.48\linewidth]{rys04/Driver_reservations_view_cropped.png}}} &
+    b) \vtop{\vskip-2ex\hbox{\includegraphics[width=.48\linewidth]{rys04/Driver_car_view_cropped.png}}}
+  \end{tabular}
+  \caption{Widoki kierowcy: a) rezerwacji na trasy, b) danych samochodu.}
+  \label{fig:impl_driver_views}
 \end{figure}
 Obok ikony rezerwacji pojawia się również ikona samochodu.
-Jeśli kierowca chce zmienić dane swojego pojazdu w celu zmiany liczby wolnych foteli, spalania, numeru rejestracyjnego oraz nazwy pojazdu, może to zrobić za pomocą widoku przedstawionego na rysunku \ref{fig:impl_driver_car_view}. 
-\begin{figure}[htb]
-	\centering
-	\includegraphics[width=0.55\linewidth]{rys04/Driver_car_view_cropped.png}
-	\caption{Widok danych samochodu kierowcy}
-	\label{fig:impl_driver_car_view}
-\end{figure}
+Jeśli kierowca chce zmienić dane swojego pojazdu w celu zmiany liczby wolnych foteli, spalania, numeru rejestracyjnego oraz nazwy pojazdu, może to zrobić za pomocą widoku przedstawionego na rysunku \ref{fig:impl_driver_views} b).
 Ostatnia, trzecia ikona na pasku narzędzi odpowiada za zarządzanie trasami kierowcy. Widoki widoczne na rysunku \ref{fig:impl_driver_routes} przedstawiają listę tras kierowcy wraz ze szczegółami, jak i panel rekomendacji trasy. 
 Na liście tras możliwe jest ich odwołanie. Po wejściu w panel rekomendacji pojawia się widok z mapą przedstawiającą sugerowaną trasę oraz kalkulator kosztów przejazdu. 
 Bierze on pod uwagę dystans do przebycia, spalanie, cenę paliwa oraz liczbę osób w samochodzie.
 % TO DO: proszę poprawić, by rysunki składające się z części wyglądały tak jak w rozdziale 3 (caption z a) .. b) ...)
 % DONE: poprawione
-\begin{figure}[H]
+\begin{figure}[htb]
   \centering
   \begin{tabular}{ll}
     a) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.45]{rys04/Driver_routes_view_cropped.png}}} &
@@ -476,25 +494,3 @@ Bierze on pod uwagę dystans do przebycia, spalanie, cenę paliwa oraz liczbę o
   \caption{Widoki tras i ich detali: a) widok tras kierowcy, b) widok przebiegu trasy i kalkulatora.}
   \label{fig:impl_driver_routes}
 \end{figure}
-
-
-\subsection{Integracja z REST API}
-\texttt{App.tsx} ,,opakowuje'' router w \texttt{AuthProvider}, który przechowuje token JWT oraz token odświeżania, pokazano to na listingu \ref{list:app_tsx}.
-Same żądania do API przechodzą przez \texttt{ApiClient}, który dołącza token do nagłówków żądań. 
-Gdy API zwróci kod błędu \texttt{401}, klient próbuje odświeżyć token przy użyciu tokena odświeżania i ponowić żądanie.
-\texttt{ProtectedRoute} używa \texttt{useAuth} do sprawdzenia, czy użytkownik jest zalogowany oraz czy posiada odpowiednie role na podstawie tokena JWT.
-Wszystkie ścieżki poszczególnych punktów końcowych znajdują się w pliku \texttt{Consts.ts}.
-
-\begin{lstlisting}[label=list:app_tsx,caption=Zawartość pliku App.tsx,style=JavaScriptStyle]
-[...]
-ReactDOM.createRoot(document.getElementById('root')!).render(
-    <React.StrictMode>
-        <ThemeProvider theme={theme}>
-            <AuthProvider>
-                <CssBaseline />
-                <RouterProvider router={routings} />
-            </AuthProvider>
-        </ThemeProvider>
-    </React.StrictMode>
-)
-\end{lstlisting}

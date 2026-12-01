@@ -65,7 +65,7 @@ Plik lub folder & Opis \\ \hline\hline
 & Zawiera metody tworzące dane testowe takie jak użytkownicy, trasy, rezerwacje, pojazdy i punkty geograficzne. \\ \hline
 \end{tabularx}
 \end{table}
-
+\newpage
 \subsection{Testy jednostkowe}
 Zakres testów jednostkowych opisano krótko w tabeli \ref{tab:unit_tests_scenarios}.
 \begin{table}[htb]
@@ -156,6 +156,7 @@ Wynik analizy pokrycia kluczowych klas projektu testami jednostkowymi i integrac
 	\caption{Wynik testów}
 	\label{fig:test_coverage}
 \end{figure}
+\newpage
 \subsection{Testy akceptacyjne}
 Testy akceptacyjne zostały wykonane za pomocą \emph{Selenium IDE} w wersji \texttt{4.1.0}. 
 Nagrano ręczne wykonanie testu, po czym wyeksportowano go do kodu w \texttt{C\#} i zapisano w folderze \texttt{Acceptance} projektu \texttt{Eider-Rider.Tests}.
@@ -201,12 +202,13 @@ RegistrationNumber: "PLE-2KDR"
 UpdatedAt: 2026-11-24 22:51:12.414905 +00:00
 \end{lstlisting}
 Zmiana danych powiodła się. Dane samochodu się zmieniły, a pole \texttt{UpdatedAt} zmieniło swoją wartość, odzwierciedlając czas ostatniej aktualizacji.
+\newpage
 \section{Wdrożenie}
 W tej sekcji opisano proces uruchomienia aplikacji na środowisku lokalnym. 
 Sprecyzowane zostały wymagania systemowe, konfiguracja środowiska oraz kroki niezbędne do wdrożenia bazy danych, REST API i aplikacji internetowej.
 \subsection{Wymagania systemowe i konfiguracja środowiska}
 Aplikacja internetowa, serwer oraz baza danych były uruchamiane oraz testowane na procesorze w architekturze \texttt{x86\_64} oraz systemie operacyjnym z rodziny Linux. 
-Dzięki temu, że \texttt{ASP.NET} jest wieloplatformowy, serwer może być uruchomiony na różnych systemach operacyjnych i rodzajach architektury procesora.
+Dzięki temu, że \texttt{ASP.NET} jest wieloplatformowy, serwer może być uruchomiony na różnych systemach operacyjnych i~rodzajach architektury procesora.
 Wymagane jest tylko posiadanie odpowiedniego środowiska uruchomieniowego CLR (ang.~\emph{Common Language Runtime}) zawartego w każdym SDK (ang.~\emph{Software Development Kit}) \texttt{.NET}.
 Aby je uruchomić, wymagane jest zainstalowanie narzędzi w wersjach nie starszych niż tych opisanych w tabeli \ref{tab:requiredTools}.
 \begin{table}[htb]
@@ -234,9 +236,12 @@ Nazwa & Opis & Wersja \\ \hline\hline
 & System kontroli wersji do pobrania kodu źródłowego projektu. & \texttt{2.56} \\ \hline
 \end{tabularx}
 \end{table}
+\\
 Narzędzie \texttt{osm2po} jest wymagane tylko w przypadku potrzeby zwiększenia zakresu danych przestrzennych wykorzystywanych przez aplikację. 
-Należy wtedy pobrać dane drogowe ze strony \emph{GeoFabrik} \cite{GEOFABRIK_EUROPE} i przetworzyć je za pomocą tego narzędzia. 
-W przypadku braku takiej potrzeby, repozytorium zawiera w sobie gotowy plik z danymi dróg województwa dolnośląskiego, który wystarczy tylko załadować do bazy danych.
+Należy wtedy pobrać dane drogowe ze strony \emph{GeoFabrik} \cite{GEOFABRIK_EUROPE} i przetworzyć je za pomocą tego narzędzia.
+\emph{GeoFabrik} udostępnia dane drogowe w formacie \texttt{.osm.pbf} (ang.~\emph{Protocolbuffer Binary Format}). 
+Format ten przechowuje skompresowane dane binarne, które trzeba skonwertować do formatu SQL przed załadowaniem ich do bazy danych.
+W przypadku braku takiej potrzeby, repozytorium zawiera w sobie plik \texttt{ds\_2po\_4pgr.sql} z gotowymi do importu danymi dróg województwa dolnośląskiego.
 \subsection{Wdrożenie bazy danych i REST API}
 Po zainstalowaniu odpowiednich narzędzi, serwer można uruchomić za pomocą poleceń pokazanych na listingu \ref{list:buildAndStartServer}.
 \begin{lstlisting}[label=list:buildAndStartServer,caption=Zbudowanie i uruchomienie serwera,style=folderView]

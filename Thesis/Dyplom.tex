@@ -892,7 +892,7 @@ Specjalność: & {\bfseries \@specjalnosc}\\
 }
 %\ungaramond
 \normalfont
- \cleardoublepage
+ \clearpage
 }
 \makeatother
 
@@ -955,6 +955,13 @@ Specjalność: & {\bfseries \@specjalnosc}\\
 \pdfbookmark[0]{Tytuł}{Tytul.1}
 \maketitle
 
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{flushright}
+\emph{Mai P.}\\
+za wsparcie, ciepło i cierpliwość
+\end{flushright}
+\vspace*{\fill}
 \clearpage
 
 % Kolejne części dokumentu: streszczenie, spisy, skróty, rozdziały, dodatki
@@ -1018,8 +1025,9 @@ Specjalność: & {\bfseries \@specjalnosc}\\
 
 
 \appendix
-\include{dodatekA}
-\include{dodatekB}
+% Zakomentowane, instrukcja użytkownika ani wdrożeniowa nie jest potrzebna, potrzebne informacje są w rozdziale 4 i 5.
+% \include{dodatekA} 
+% \include{dodatekB}
 
 % Jeśli w pracy pojawiać się ma indeks, należy odkomentować poniższe linie
 %%\chapterstyle{noNumbered}

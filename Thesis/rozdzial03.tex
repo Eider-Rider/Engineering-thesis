@@ -190,6 +190,7 @@ Mediator następnie przekazuje komendę do odpowiedniego handlera posiadającego
 \section{Opis algorytmu doboru pasażerów do kierowców}
 Głównym zamysłem algorytmu jest znalezienie takiej trasy kierowcy, przy której pasażer musi przejść pieszo jak najkrótszy dystans od punktu wyszukiwania do punktu odjazdu, jak i od punktu przyjazdu do punktu docelowego.
 W obecnej wersji nie ma przewidzianego mechanizmu uwzględniającego wysadzenie lub zabranie pasażera w trakcie trasy. Zakłada się, że pasażer dołącza do przejazdu wyłącznie na początku trasy i opuszcza ją dopiero w punkcie docelowym.
+%\newpage
 \subsection{Przebieg algorytmu}
 \begin{enumerate}
     \item Odfiltrowanie dostępnych tras na podstawie następujących kryteriów:
@@ -256,7 +257,7 @@ if (candidateIds.Length == 0)
 }
 \end{lstlisting}
 
-Następna część algorytmu jest zaimplementowana w języku SQL ze względu na to, że operacji przestrzennych, np.\ \texttt{pgr\_dijkstraCost} nie da się wywołać z poziomu kodu \texttt{C\#}.
+Następna część jest zaimplementowana w języku SQL ze względu na to, że operacji na danych przestrzennych, np.\ \texttt{pgr\_dijkstraCost} nie da się wywołać z poziomu kodu \texttt{C\#}.
 Zaczyna się ona od uruchomienia zapytania i zdefiniowania docelowego formatu wynikowego w postaci klasy \texttt{RouteDistance}, zawierającej Guid trasy oraz obliczoną odległość.
 \begin{lstlisting}[label=list:sqlStart,caption=Uruchomienie zapytania SQL,style=sharpcstyle]
     var best = await _dbContext.Database
@@ -343,14 +344,14 @@ leg2 AS (
 \end{lstlisting}
 Końcowe zapytanie \texttt{SELECT} sumuje koszty obu odcinków trasy, sortuje wyniki rosnąco, a \texttt{LIMIT 1} zostawia trasę o najmniejszym koszcie.
 \begin{lstlisting}[label=list:sqlFinish,caption=Zsumowanie kosztów i wybór najlepszej trasy,style=sqlstyle]
-        SELECT
-            c.route_id AS "RouteId",
-            l1.agg_cost + l2.agg_cost AS "TotalDistance"
-        FROM candidates c
-            JOIN leg1 l1 ON l1.end_vid = c.route_start_vid
-            JOIN leg2 l2 ON l2.start_vid = c.route_end_vid
-        ORDER BY "TotalDistance"
-        LIMIT 1
+SELECT
+    c.route_id AS "RouteId",
+    l1.agg_cost + l2.agg_cost AS "TotalDistance"
+FROM candidates c
+    JOIN leg1 l1 ON l1.end_vid = c.route_start_vid
+    JOIN leg2 l2 ON l2.start_vid = c.route_end_vid
+ORDER BY "TotalDistance"
+LIMIT 1
 \end{lstlisting}
 % TO DO: usunąłem         """)
 \texttt{FirstOrDefaultAsync(ct)} zwraca wynik jako \texttt{RouteDistance} lub \texttt{null}, jeśli nie znaleziono odpowiedniej trasy.
@@ -362,7 +363,6 @@ Jeśli zwrócono ID trasy, następuje zmapowanie danych trasy z bazy danych na o
     {
         return null;
     }
-
     return await _dbContext.Routes
         .AsNoTracking()
         .Where(r => r.Id == best.RouteId)
@@ -374,7 +374,6 @@ Jeśli zwrócono ID trasy, następuje zmapowanie danych trasy z bazy danych na o
         })
         .FirstOrDefaultAsync(ct);
 }
-
 private sealed record RouteDistance(Guid RouteId, double TotalDistance);
 \end{lstlisting}
 \section{Opis algorytmu wyznaczania tras}
@@ -382,10 +381,10 @@ Algorytm wyznaczania tras znajduje się w klasie \texttt{RouteCalculator.cs}.
 Wyznacza on trasę o najmniejszej sumie kosztów krawędzi oraz oblicza jej długość i przebieg.
 Metoda \texttt{CalculateRouteAsync} tej klasy jest wywoływana w metodzie \texttt{Handle} klasy \texttt{CreateRouteCommandHandler} przy tworzeniu trasy przez kierowcę.
 
-Metodzie przekazywany jest rekord \texttt{RouteLengthCalculationRequest} zawierający punkt początkowy i końcowy trasy,
-Wynikiem działania jest rekord \texttt{CalculatedRoute}, zawierający długość trasy oraz jej przebieg w postaci obiektu \texttt{LineString} z biblioteki \texttt{NetTopologySuite}.
+Metodzie przekazywany jest obiekt \texttt{RouteLengthCalculationRequest} zawierający punkt początkowy i końcowy trasy,
+Wynikiem działania jest obiekt \texttt{CalculatedRoute}, zawierający długość trasy oraz jej przebieg w postaci obiektu \texttt{LineString} z biblioteki \texttt{NetTopologySuite}.
 
-\begin{lstlisting}[label=list:routeCalcRecords,caption=Rekordy wykorzystywane do wyznaczania trasy,style=sharpcstyle]
+\begin{lstlisting}[label=list:routeCalcRecords,caption=Obiekty wykorzystywane do wyznaczania trasy,style=sharpcstyle]
 public record RouteLengthCalculationRequest
 {
     public required Point Start { get; init; }
