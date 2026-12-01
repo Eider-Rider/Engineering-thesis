@@ -189,8 +189,11 @@ Mediator następnie przekazuje komendę do odpowiedniego handlera posiadającego
 \end{figure}
 \section{Opis algorytmu doboru pasażerów do kierowców}
 Głównym zamysłem algorytmu jest znalezienie takiej trasy kierowcy, przy której pasażer musi przejść pieszo jak najkrótszy dystans od punktu wyszukiwania do punktu odjazdu, jak i od punktu przyjazdu do punktu docelowego.
-W obecnej wersji nie ma przewidzianego mechanizmu uwzględniającego wysadzenie lub zabranie pasażera w trakcie trasy. Zakłada się, że pasażer dołącza do przejazdu wyłącznie na początku trasy i opuszcza ją dopiero w punkcie docelowym.
-%\newpage
+W obecnej wersji nie ma przewidzianego mechanizmu uwzględniającego wysadzenie lub zabranie pasażera w trakcie trasy. Zakłada się, że pasażer dołącza do przejazdu wyłącznie na początku trasy i wysiada na jej końcu.
+Kryterium wyboru najlepszej trasy jest najmniejsza suma dystansów pieszych, które musi pokonać pasażer. Do obliczania sumy dystansów pieszych wykorzystano algorytm Dijkstry. 
+Wywoływany jest on dwukrotnie, przy pierwszym wywołaniu obliczane są koszty między punktem początkowym pasażera a punktami początkowymi tras, natomiast przy drugim wywołaniu obliczane są koszty między punktem końcowym pasażera a punktami końcowymi tras.
+W przypadku, gdy znaleziono kilku kandydatów na trasę, nie jest potrzebne liczenie najkrótszych ścieżek od punktów początkowych i końcowych pasażera dla każdej z tras.
+Algorytm A* musiałby być uruchamiany osobno dla każdej z odfiltrowanych wstępnie tras, osobno dla punktu początkowego i końcowego pasażera, co mogłoby wydłużyć czas obliczeń.
 \subsection{Przebieg algorytmu}
 \begin{enumerate}
     \item Odfiltrowanie dostępnych tras na podstawie następujących kryteriów:
@@ -380,10 +383,12 @@ private sealed record RouteDistance(Guid RouteId, double TotalDistance);
 Algorytm wyznaczania tras znajduje się w klasie \texttt{RouteCalculator.cs}. 
 Wyznacza on trasę o najmniejszej sumie kosztów krawędzi oraz oblicza jej długość i przebieg.
 Metoda \texttt{CalculateRouteAsync} tej klasy jest wywoływana w metodzie \texttt{Handle} klasy \texttt{CreateRouteCommandHandler} przy tworzeniu trasy przez kierowcę.
+Sam przebieg trasy jest zapisywane w bazie danych.
+Dzięki temu przy sprawdzeniu proponowanej przez system trasy minimalizowane jest opóźnienie wynikające z konieczności przeliczenia trasy na żądanie użytkownika.
 
 Metodzie przekazywany jest obiekt \texttt{RouteLengthCalculationRequest} zawierający punkt początkowy i końcowy trasy,
 Wynikiem działania jest obiekt \texttt{CalculatedRoute}, zawierający długość trasy oraz jej przebieg w postaci obiektu \texttt{LineString} z biblioteki \texttt{NetTopologySuite}.
-
+\newpage
 \begin{lstlisting}[label=list:routeCalcRecords,caption=Obiekty wykorzystywane do wyznaczania trasy,style=sharpcstyle]
 public record RouteLengthCalculationRequest
 {
