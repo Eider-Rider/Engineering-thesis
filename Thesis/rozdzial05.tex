@@ -1,104 +1,125 @@
 \chapter{Testy i wdrożenie}
 \section{Testy}
-W celu przeprowadzenia testów aplikacji, konieczne było stworzenie dodatkowego projektu o nazwie \texttt{Eider-Rider.Tests}. 
-Zawiera on testy jednostkowe oraz integracyjne. Zostały one zrealizowane przy użyciu framework'a \texttt{xUnit.v3} w wersji \texttt{4.0.3}. 
-Testy akceptacyjne znajdują się w projekcie \texttt{Eider-Rider.App}, użyto do tego \texttt{Selenium WebDriver}.
-Strukturę projektu z~testami przedstawiono na listingu \ref{list:testStructure}
-
+W celu przeprowadzenia testów aplikacji konieczne było stworzenie dodatkowego projektu \texttt{Eider-Rider.Tests}. 
+Zawiera on testy jednostkowe oraz integracyjne, zaimplementowane przy użyciu framework'a \texttt{xUnit.v3} w wersji \texttt{4.0.3}, jak również testy akceptacyjne, zaimplementowane z wykorzystaniem \texttt{Selenium WebDriver}. Strukturę projektu z~testami przedstawiono na listingu \ref{list:testStructure}. Wynik analizy pokrycia kluczowych klas projektu testami jednostkowymi i~integracyjnymi przedstawiono na rysunku \ref{fig:test_coverage}.
 \begin{lstlisting}[label=list:testStructure,caption=Struktura projektu z testami,style=folderview,basicstyle=\ttfamily\tiny]
 Eider-Rider.Tests
-|-- Acceptance
+|-- Acceptance           # Testy akceptacyjne logowania i tworzenia trasy.
 |   |--CreateRouteTest.cs
 |   \--LoginTest.cs
-|-- Auth
+|-- Auth                 # Testy jednostkowe mechanizmów uwierzytelniania i obsługi tokenów.
 |   |-- RefreshTokenServiceTests.cs
 |   \-- TokenServiceTests.cs
-|-- Cars
+|-- Cars                 # Testy jednostkowe obsługi pojazdów.
 |   \-- CarHandlerTests.cs
 |-- CoreTestData.cs
 |-- IdentityTestServices.cs
-|-- Integration
+|-- Integration          # Testy integracyjne API oraz fabrykę środowiska testowego.
 |   |-- ApiEndpointTests.cs
 |   \-- ApiFactory.cs
-|-- Reservations
+|-- Reservations         # Testy jednostkowe obsługi rezerwacji i ich aktualizacji.
 |   |-- ReservationHandlerTests.cs
 |   \-- UpdateReservationCommandHandlerTests.cs
-|-- Routes
+|-- Routes               # Testy jednostkowe obsługi i wyszukiwania dopasowanych tras.
 |   |-- GetMatchedRouteQueryHandlerTests.cs
 |   \-- RouteHandlerTests.cs
 |-- TestDbContextFactory.cs
-\-- Users
+\-- Users                # Testy jednostkowe funkcji dotyczących użytkowników.
     |-- GetUserByIdQueryHandlerTests.cs
     \-- UserCommandHandlerTests.cs
 \end{lstlisting}
 
-\begin{table}[htb]
-\small
-\centering
-\caption{Struktura projektu testowego}
-\label{tab:pliki-testow}
-\begin{tabularx}{\linewidth}{|l|X|} \hline
-Plik lub folder & Opis \\ \hline\hline
-\texttt{Acceptance/}
-& Testy akceptacyjne logowania i tworzenia trasy. \\ \hline
-\texttt{Auth/}
-& Testy jednostkowe mechanizmów uwierzytelniania i obsługi tokenów. \\ \hline
-\texttt{Cars/}
-& Testy jednostkowe obsługi pojazdów. \\ \hline
-\texttt{Reservations/}
-& Testy jednostkowe obsługi rezerwacji i ich aktualizacji. \\ \hline
-\texttt{Routes/}
-& Testy jednostkowe obsługi tras i wyszukiwania dopasowanych tras. \\ \hline
-\texttt{Users/}
-& Testy jednostkowe funkcji dotyczących użytkowników. \\ \hline
-\texttt{Integration/}
-& Testy integracyjne API oraz fabrykę środowiska testowego. \\ \hline
-\texttt{ApiEndpointTests.cs}
-& Sprawdza działanie punktów końcowych API, w tym autoryzację, role i operacje dotyczące użytkowników, pojazdów, rezerwacji oraz tras. \\ \hline
-\texttt{ApiFactory.cs}
-& Tworzy testowy serwer API z bazą w pamięci, konfiguracją uwierzytelniania i klientami HTTP, także z tokenem użytkownika. \\ \hline
-\texttt{TestDbContextFactory.cs}
-& Tworzy kontekst bazy danych oparty na osobnej, tymczasowej bazie w pamięci. \\ \hline
-\texttt{IdentityTestServices.cs}
-& Konfiguruje usługi ASP.NET Core Identity w kontenerze testowym i~udostępnia testową usługę tokenów. \\ \hline
-\texttt{CoreTestData.cs}
-& Zawiera metody tworzące dane testowe takie jak użytkownicy, trasy, rezerwacje, pojazdy i punkty geograficzne. \\ \hline
-\end{tabularx}
-\end{table}
-\newpage
+
+%\begin{table}[htb]
+%\small
+%\centering
+%\caption{Struktura projektu testowego}
+%\label{tab:pliki-testow}
+%\begin{tabularx}{\linewidth}{|l|X|} \hline
+%Plik lub folder & Opis \\ \hline\hline
+%\texttt{Acceptance/}
+%& Testy akceptacyjne logowania i tworzenia trasy. \\ \hline
+%\texttt{Auth/}
+%& Testy jednostkowe mechanizmów uwierzytelniania i obsługi tokenów. \\ \hline
+%\texttt{Cars/}
+%& Testy jednostkowe obsługi pojazdów. \\ \hline
+%\texttt{Reservations/}
+%& Testy jednostkowe obsługi rezerwacji i ich aktualizacji. \\ \hline
+%\texttt{Routes/}
+%& Testy jednostkowe obsługi tras i wyszukiwania dopasowanych tras. \\ \hline
+%\texttt{Users/}
+%& Testy jednostkowe funkcji dotyczących użytkowników. \\ \hline
+%\texttt{Integration/}
+%& Testy integracyjne API oraz fabrykę środowiska testowego. \\ \hline
+%\texttt{ApiEndpointTests.cs}
+%& Sprawdza działanie punktów końcowych API, w tym autoryzację, role i operacje dotyczące użytkowników, pojazdów, rezerwacji oraz tras. \\ \hline
+%\texttt{ApiFactory.cs}
+%& Tworzy testowy serwer API z bazą w pamięci, konfiguracją uwierzytelniania i klientami HTTP, także z tokenem użytkownika. \\ \hline
+%\texttt{TestDbContextFactory.cs}
+%& Tworzy kontekst bazy danych oparty na osobnej, tymczasowej bazie w pamięci. \\ \hline
+%\texttt{IdentityTestServices.cs}
+%& Konfiguruje usługi ASP.NET Core Identity w kontenerze testowym i~udostępnia testową usługę tokenów. \\ \hline
+%\texttt{CoreTestData.cs}
+%& Zawiera metody tworzące dane testowe takie jak użytkownicy, trasy, rezerwacje, pojazdy i punkty geograficzne. \\ \hline
+%\end{tabularx}
+%\end{table}
+
+\begin{figure}[htb]
+	\centering
+	\includegraphics[width=0.8\linewidth]{rys05/Test_coverage.png}
+	\caption{Pokrycie kluczowych klas projektu testami}
+	\label{fig:test_coverage}
+\end{figure}
+
+
 \subsection{Testy jednostkowe}
-Zakres testów jednostkowych opisano krótko w tabeli \ref{tab:unit_tests_scenarios}, przykład pokazano na listingu~\ref{list:unitTestExample}.
-\begin{table}[htb]
-\small
-\centering
-\caption{Scenariusze testów jednostkowych}
-\label{tab:unit_tests_scenarios}
-\begin{tabularx}{\linewidth}{|p{4.cm}|X|} \hline
-Scenariusz & Opis \\ \hline\hline
-Generowanie tokenów
-& Weryfikacja poprawności tokenu dostępu i jego danych oraz unikalność i~terminy ważności tokenów odświeżających. \\ \hline
-Obsługa tokenów odświeżających
-& Odnajdywanie użytkownika dla ważnego tokenu, odrzucanie tokenów nieznanych lub wygasłych oraz wydawanie nowego tokenu. \\ \hline
-Zarządzanie samochodem
-& Tworzenie i aktualizowanie danych samochodu, pobieranie go po identyfikatorze kierowcy (Guid) lub trasy oraz sprawdzenie przypadku, gdy kierowca nie posiada samochodu. \\ \hline
-Tworzenie i usuwanie rezerwacji
-& Tworzenie rezerwacji ze statusem oczekującym, obsługa nieistniejącej trasy oraz usuwanie rezerwacji z uwzględnieniem jej właściciela. \\ \hline
-Pobieranie rezerwacji
-& Filtrowanie rezerwacji według pasażera, trasy i~kierowcy oraz ukrywanie numeru telefonu kierowcy aż do zaakceptowania przez niego rezerwacji. \\ \hline
-Aktualizacja rezerwacji
-& Sprawdzenie uprawnień kierowcy, obecności samochodu i dostępności miejsc, a także poprawnej zmiany statusu i punktów odbioru oraz docelowego. \\ \hline
-Pobieranie i usuwanie tras
-& Pobieranie tras oraz ich współrzędnych, obsługa nieistniejącej trasy i~sprawdzenie możliwości jej usunięcia tylko przez właściciela. \\ \hline
-Dopasowywanie tras
-& Przekazanie zapytania i tokenu anulowania do usługi dopasowującej trasy. \\ \hline
-Obsługa użytkowników
-& Pobieranie danych profilu oraz obsługi przypadku, gdy użytkownik o~podanym identyfikatorze nie istnieje. \\ \hline
-Rejestracja i logowanie
-& Utworzenie konta z przypisaną rolą i tokenami, poprawne logowanie oraz odrzucanie nieistniejącego użytkownika i błędnego hasła. \\ \hline
-Odświeżanie tokenów w~procesie uwierzytelniania
-& Odrzucanie nieprawidłowego tokenu lub tokenu przypisanego do nieistniejącego użytkownika oraz wydawanie nowych tokenów dla poprawnego użytkownika. \\ \hline
-\end{tabularx}
-\end{table}
+W zestawieniu poniżej zamieszczono skrótowy opis scenariuszy testów jednostkowych. Przykład implementacji pojedynczego testu pokazano na listingu~\ref{list:unitTestExample}.
+
+\begin{description}[nosep]
+\item[Generowanie tokenów] -- weryfikacja poprawności tokenu dostępu i jego danych oraz unikalność i~terminy ważności tokenów odświeżających.
+\item[Obsługa tokenów odświeżających] -- odnajdywanie użytkownika dla ważnego tokenu, odrzucanie tokenów nieznanych lub wygasłych oraz wydawanie nowego tokenu.
+\item[Zarządzanie samochodem] -- tworzenie i aktualizowanie danych samochodu, pobieranie go po identyfikatorze kierowcy (Guid) lub trasy oraz sprawdzenie przypadku, gdy kierowca nie posiada samochodu.
+\item[Tworzenie i usuwanie rezerwacji] -- tworzenie rezerwacji ze statusem oczekującym, obsługa nieistniejącej trasy oraz usuwanie rezerwacji z uwzględnieniem jej właściciela. 
+\item[Pobieranie rezerwacji] -- filtrowanie rezerwacji według pasażera, trasy i~kierowcy oraz ukrywanie numeru telefonu kierowcy aż do zaakceptowania przez niego rezerwacji.
+\item[Aktualizacja rezerwacji] -- sprawdzenie uprawnień kierowcy, obecności samochodu i dostępności miejsc, a także poprawnej zmiany statusu i punktów odbioru oraz docelowego.
+\item[Pobieranie i usuwanie tras] -- pobieranie tras oraz ich współrzędnych, obsługa nieistniejącej trasy i~sprawdzenie możliwości jej usunięcia tylko przez właściciela.
+\item[Dopasowywanie tras] -- przekazanie zapytania i tokenu anulowania do usługi dopasowującej trasy. 
+\item[Obsługa użytkowników] -- pobieranie danych profilu oraz obsługi przypadku, gdy użytkownik o~podanym identyfikatorze nie istnieje. 
+\item[Rejestracja i logowanie] -- utworzenie konta z przypisaną rolą i tokenami, poprawne logowanie oraz odrzucanie nieistniejącego użytkownika i błędnego hasła. 
+\item[Odświeżanie tokenów w~procesie uwierzytelniania] -- odrzucanie nieprawidłowego tokenu lub tokenu przypisanego do nieistniejącego użytkownika oraz wydawanie nowych tokenów dla poprawnego użytkownika. 
+\end{description}
+
+%\begin{table}[htb]
+%\small
+%\centering
+%\caption{Scenariusze testów jednostkowych}
+%\label{tab:unit_tests_scenarios}
+%\begin{tabularx}{\linewidth}{|p{4.cm}|X|} \hline
+%Scenariusz & Opis \\ \hline\hline
+%Generowanie tokenów
+%& Weryfikacja poprawności tokenu dostępu i jego danych oraz unikalność i~terminy ważności tokenów odświeżających. \\ \hline
+%Obsługa tokenów odświeżających
+%& Odnajdywanie użytkownika dla ważnego tokenu, odrzucanie tokenów nieznanych lub wygasłych oraz wydawanie nowego tokenu. \\ \hline
+%Zarządzanie samochodem
+%& Tworzenie i aktualizowanie danych samochodu, pobieranie go po identyfikatorze kierowcy (Guid) lub trasy oraz sprawdzenie przypadku, gdy kierowca nie posiada samochodu. \\ \hline
+%Tworzenie i usuwanie rezerwacji
+%& Tworzenie rezerwacji ze statusem oczekującym, obsługa nieistniejącej trasy oraz usuwanie rezerwacji z uwzględnieniem jej właściciela. \\ \hline
+%Pobieranie rezerwacji
+%& Filtrowanie rezerwacji według pasażera, trasy i~kierowcy oraz ukrywanie numeru telefonu kierowcy aż do zaakceptowania przez niego rezerwacji. \\ \hline
+%Aktualizacja rezerwacji
+%& Sprawdzenie uprawnień kierowcy, obecności samochodu i dostępności miejsc, a także poprawnej zmiany statusu i punktów odbioru oraz docelowego. \\ \hline
+%Pobieranie i usuwanie tras
+%& Pobieranie tras oraz ich współrzędnych, obsługa nieistniejącej trasy i~sprawdzenie możliwości jej usunięcia tylko przez właściciela. \\ \hline
+%Dopasowywanie tras
+%& Przekazanie zapytania i tokenu anulowania do usługi dopasowującej trasy. \\ \hline
+%Obsługa użytkowników
+%& Pobieranie danych profilu oraz obsługi przypadku, gdy użytkownik o~podanym identyfikatorze nie istnieje. \\ \hline
+%Rejestracja i logowanie
+%& Utworzenie konta z przypisaną rolą i tokenami, poprawne logowanie oraz odrzucanie nieistniejącego użytkownika i błędnego hasła. \\ \hline
+%Odświeżanie tokenów w~procesie uwierzytelniania
+%& Odrzucanie nieprawidłowego tokenu lub tokenu przypisanego do nieistniejącego użytkownika oraz wydawanie nowych tokenów dla poprawnego użytkownika. \\ \hline
+%\end{tabularx}
+%\end{table}
 
 \begin{lstlisting}[label=list:unitTestExample,caption=Przykład testu jednostkowego,style=sharpcstyle]
 [Fact]
@@ -120,43 +141,59 @@ Odświeżanie tokenów w~procesie uwierzytelniania
 \end{lstlisting}
 
 \subsection{Testy integracyjne}
-Testy integracyjne objęły przypadki opisane w tabeli \ref{tab:integration_tests_scenarios}.
+W ramach testów integracyjnych API zaimplementowano:
+\begin{description}[nosep]
+\item[\texttt{ApiEndpointTests.cs}] -- sprawdza działanie punktów końcowych API, w tym autoryzację, role i operacje dotyczące użytkowników, pojazdów, rezerwacji oraz tras. 
+\item[\texttt{ApiFactory.cs}] -- tworzy testowy serwer API z bazą w pamięci, konfiguracją uwierzytelniania i klientami HTTP, także z tokenem użytkownika. 
+\item[\texttt{TestDbContextFactory.cs}] -- tworzy kontekst bazy danych oparty na osobnej, tymczasowej bazie w pamięci.
+\item[\texttt{IdentityTestServices.cs}] -- konfiguruje usługi ASP.NET Core Identity w kontenerze testowym i~udostępnia testową usługę tokenów. 
+\item[\texttt{CoreTestData.cs}] -- zawiera metody tworzące dane testowe takie jak użytkownicy, trasy, rezerwacje, pojazdy i punkty geograficzne. 
+\end{description}\mbox{}
 
-\begin{table}[htb]
-\small
-\centering
-\caption{Scenariusze testów integracyjnych}
-\label{tab:integration_tests_scenarios}
-\begin{tabularx}{\linewidth}{|p{4cm}|X|} \hline
-Scenariusz & Opis \\ \hline\hline
-Autoryzacja punktów końcowych
-& Weryfikacja odrzucania żądań anonimowych i nieprawidłowych tokenów oraz blokowania użytkowników z niewłaściwą rolą. \\ \hline
-Zarządzanie samochodem
-& Sprawdzenie pobierania, tworzenia i aktualizowania samochodu kierowcy oraz braku dostępu do niego dla innych kierowców. \\ \hline
-Walidacja danych samochodu
-& Weryfikacja odrzucania żądania utworzenia samochodu, gdy brakuje wymaganych pól. \\ \hline
-Obsługa rezerwacji
-& Sprawdzenie tworzenia rezerwacji przez pasażera, jej widoczności oraz ochrony danych przed dostępem nieuprawnionych użytkowników. \\ \hline
-Aktualizacja rezerwacji
-& Weryfikacja poprawności statusu rezerwacji, uprawnień kierowcy oraz dostępności miejsc. \\ \hline
-Akceptacja rezerwacji bez samochodu
-& Sprawdzenie, czy kierowca bez przypisanego samochodu może zaakceptować rezerwację. \\ \hline
-Usuwanie trasy
-& Weryfikacja, że trasę może usunąć wyłącznie kierowca będący jej właścicielem. \\ \hline
-Rejestracja i logowanie
-& Sprawdzenie rejestracji użytkownika, logowania oraz dostępu do profilu z użyciem tokenu uwierzytelniającego. \\ \hline
-Odświeżanie tokenów
-& Weryfikacja wydawania nowego zestawu tokenów oraz możliwości dalszego korzystania z chronionego punktu końcowego. \\ \hline
-\end{tabularx}
-\end{table}
-Wynik analizy pokrycia kluczowych klas projektu testami jednostkowymi i integracyjnymi przedstawiono na rysunku \ref{fig:test_coverage}.
-\begin{figure}[htb]
-	\centering
-	\includegraphics[width=0.8\linewidth]{rys05/Test_coverage.png}
-	\caption{Wynik testów}
-	\label{fig:test_coverage}
-\end{figure}
-\newpage
+
+Testy te objęły następujące przypadki:
+\begin{description}[nosep]
+\item[Autoryzacja punktów końcowych] -- weryfikacja odrzucania żądań anonimowych i nieprawidłowych tokenów oraz blokowania użytkowników z niewłaściwą rolą.
+\item[Zarządzanie samochodem] -- sprawdzenie pobierania, tworzenia i aktualizowania samochodu kierowcy oraz braku dostępu do niego dla innych kierowców.
+\item[Walidacja danych samochodu] -- weryfikacja odrzucania żądania utworzenia samochodu, gdy brakuje wymaganych pól.
+\item[Obsługa rezerwacji] -- sprawdzenie tworzenia rezerwacji przez pasażera, jej widoczności oraz ochrony danych przed dostępem nieuprawnionych użytkowników.
+\item[Aktualizacja rezerwacji] -- weryfikacja poprawności statusu rezerwacji, uprawnień kierowcy oraz dostępności miejsc.
+\item[Akceptacja rezerwacji bez samochodu] -- sprawdzenie, czy kierowca bez przypisanego samochodu może zaakceptować rezerwację.
+\item[Usuwanie trasy] -- weryfikacja, że trasę może usunąć wyłącznie kierowca będący jej właścicielem.
+\item[Rejestracja i logowanie] -- sprawdzenie rejestracji użytkownika, logowania oraz dostępu do profilu z użyciem tokenu uwierzytelniającego.
+\item[Odświeżanie tokenów] -- weryfikacja wydawania nowego zestawu tokenów oraz możliwości dalszego korzystania z chronionego punktu końcowego.
+
+
+
+
+%\begin{table}[htb]
+%\small
+%\centering
+%\caption{Scenariusze testów integracyjnych}
+%\label{tab:integration_tests_scenarios}
+%\begin{tabularx}{\linewidth}{|p{4cm}|X|} \hline
+%Scenariusz & Opis \\ \hline\hline
+%Autoryzacja punktów końcowych
+%& Weryfikacja odrzucania żądań anonimowych i nieprawidłowych tokenów oraz blokowania użytkowników z niewłaściwą rolą. \\ \hline
+%Zarządzanie samochodem
+%& Sprawdzenie pobierania, tworzenia i aktualizowania samochodu kierowcy oraz braku dostępu do niego dla innych kierowców. \\ \hline
+%Walidacja danych samochodu
+%& Weryfikacja odrzucania żądania utworzenia samochodu, gdy brakuje wymaganych pól. \\ \hline
+%Obsługa rezerwacji
+%& Sprawdzenie tworzenia rezerwacji przez pasażera, jej widoczności oraz ochrony danych przed dostępem nieuprawnionych użytkowników. \\ \hline
+%Aktualizacja rezerwacji
+%& Weryfikacja poprawności statusu rezerwacji, uprawnień kierowcy oraz dostępności miejsc. \\ \hline
+%Akceptacja rezerwacji bez samochodu
+%& Sprawdzenie, czy kierowca bez przypisanego samochodu może zaakceptować rezerwację. \\ \hline
+%Usuwanie trasy
+%& Weryfikacja, że trasę może usunąć wyłącznie kierowca będący jej właścicielem. \\ \hline
+%Rejestracja i logowanie
+%& Sprawdzenie rejestracji użytkownika, logowania oraz dostępu do profilu z użyciem tokenu uwierzytelniającego. \\ \hline
+%Odświeżanie tokenów
+%& Weryfikacja wydawania nowego zestawu tokenów oraz możliwości dalszego korzystania z chronionego punktu końcowego. \\ \hline
+%\end{tabularx}
+%\end{table}
+
 \subsection{Testy akceptacyjne}
 Testy akceptacyjne zostały wykonane za pomocą \emph{Selenium IDE} w wersji \texttt{4.1.0}. 
 Nagrano ręczne wykonanie testu, po czym wyeksportowano go do kodu w \texttt{C\#} i zapisano w folderze \texttt{Acceptance} projektu \texttt{Eider-Rider.Tests}.
@@ -243,34 +280,33 @@ Należy wtedy pobrać dane drogowe ze strony \emph{GeoFabrik} \cite{GEOFABRIK_EU
 Format ten przechowuje skompresowane dane binarne, które trzeba skonwertować do formatu SQL przed załadowaniem ich do bazy danych.
 W przypadku braku takiej potrzeby, repozytorium zawiera w sobie plik \texttt{ds\_2po\_4pgr.sql} z gotowymi do importu danymi dróg województwa dolnośląskiego.
 \subsection{Wdrożenie bazy danych i REST API}
-Po zainstalowaniu odpowiednich narzędzi, serwer można uruchomić za pomocą poleceń pokazanych na listingu \ref{list:buildAndStartServer}.
-\begin{lstlisting}[label=list:buildAndStartServer,caption=Zbudowanie i uruchomienie serwera,style=folderView]
+Po zainstalowaniu odpowiednich narzędzi, serwer można uruchomić za pomocą poleceń: 
+\begin{lstlisting}[label=list:buildAndStartServer,style=folderView]
 dotnet build
 dotnet run --project Eider-Rider.Api
 \end{lstlisting}
 Polecenia te odpowiadają za zbudowanie projektu oraz uruchomienie serwera aplikacji. Tworzą one automatycznie dane testowe w bazie danych.
 W wypadku, gdy baza danych nie zawiera odpowiednich rozszerzeń, uruchomienie aplikacji nie powiedzie się. 
-Należy wtedy wykonać polecenia SQL pokazane na listingu \ref{list:sqlExtensions}.
-\begin{lstlisting}[label=list:sqlExtensions,caption=Tworzenie rozszerzeń w bazie danych,style=sqlstyle]
+Należy wtedy wykonać polecenia SQL:
+\begin{lstlisting}[label=list:sqlExtensions, style=sqlstyle]
 CREATE EXTENSION IF NOT EXISTS postgis;
 CREATE EXTENSION IF NOT EXISTS pgrouting;
 \end{lstlisting}
-Przed przystąpieniem do użytkowania aplikacji należy również wczytać dane dróg do bazy danych poleceniem jak na listingu \ref{list:loadRoadData}.
-W miejscu \texttt{<path-to-file>} należy podać ścieżkę do pliku SQL zawierającego dane dróg.
-\begin{lstlisting}[label=list:loadRoadData,caption=Wczytywanie danych dróg do bazy danych,style=folderView]
+Przed przystąpieniem do użytkowania aplikacji należy również wczytać dane dróg do bazy danych. Zrobić to można poniższym poleceniem, wpisując w miejscu \texttt{<path-to-file>} ścieżkę do pliku SQL zawierającego te dane.
+\begin{lstlisting}[label=list:loadRoadData,style=folderView]
 psql -v ON_ERROR_STOP=1 \
   -h localhost -p 5432 -U postgres -d EiderRider -W \
   -f <path-to-file>/ds_2po_4pgr.sql
 \end{lstlisting}
 \subsection{Wdrożenie aplikacji internetowej}
 Uruchomienie aplikacji internetowej wymaga jedynie zainstalowania zależności za pomocą \texttt{npm} i uruchomienia samej aplikacji.
-Polecenia pokazane na listingu \ref{list:npmCommands} należy wykonać w katalogu głównym \texttt{Eider-Rider.App}.
-\begin{lstlisting}[label=list:npmCommands,caption=Instalacja zależności i uruchomienie aplikacji internetowej,style=folderView]
+Czynności te można wykonać wydając poniższe polecvenie w katalogu głównym \texttt{Eider-Rider.App}.
+\begin{lstlisting}[label=list:npmCommands,style=folderView]
 npm install
 npm run dev
 \end{lstlisting}
 Po wykonaniu tych poleceń w konsoli powinny pojawić się informacje o instalacji pakietów oraz uruchomieniu aplikacji internetowej.
-Wynik uruchomienia aplikacji powinien wyglądać podobnie do tego na listingu \ref{list:npmRunResult}:
+Wynik uruchomienia aplikacji powinien wyglądać podobnie do tego na listingu \ref{list:npmRunResult}.
 \begin{lstlisting}[label=list:npmRunResult,caption=Przykładowy wynik uruchomienia aplikacji internetowej,style=folderView]
 npm notice run eider-rider.app@0.0.0 dev
 npm notice run vite
