@@ -11,8 +11,8 @@ Komunikacja z serwerem odbywa się za pomocą protokołu HTTP oraz biblioteki \e
 Wyświetlanie danych geograficznych w aplikacji internetowej realizowane jest za pomocą biblioteki \emph{Leaflet}, która umożliwia tworzenie interaktywnych map oraz dodawanie na nich znaczników.
 Język \texttt{JavaScript} zastąpiono językiem \texttt{TypeScript}, który wprowadza statyczne typowanie oraz dodatkowe mechanizmy ułatwiające tworzenie i utrzymanie aplikacji.
 
-Serwer został zaimplementowany za pomocą \texttt{ASP.NET Core}, jest to framework do tworzenia aplikacji webowych i API w języku \texttt{C\#}.
-Sam model bazy danych został zdefiniowany przy użyciu \texttt{Entity Framework Core}, który umożliwia mapowanie obiektowo-relacyjne, co pozwala na łatwe odwzorowanie struktur danych w kodzie aplikacji.
+Serwer zaimplementowano za pomocą frameworka \texttt{ASP.NET Core} stosowanego do tworzenia aplikacji webowych i API w języku \texttt{C\#}.
+Sam model bazy danych zdefiniowano przy użyciu \texttt{Entity Framework Core}, który umożliwia mapowanie obiektowo-relacyjne, co pozwala na łatwe odwzorowanie struktur danych w kodzie aplikacji.
 Do pracy z danymi przestrzennymi wykorzystano bibliotekę \texttt{NetTopologySuite}, która integruje się z \texttt{Entity Framework Core} i umożliwia przechowywanie oraz przetwarzanie danych geograficznych w bazie danych.
 
 Jako system relacyjnej bazy danych wykorzystano \texttt{PostgreSQL}. 
@@ -82,7 +82,7 @@ W celu ich osiągnięcia zastosowano wzorce projektowe, które pozwoliły na uzy
 \textbf{CQRS (ang.~\emph{Command Query Responsibility Segregation})} to wzorzec projektowy, który rozdziela operacje modyfikujące stan systemu (komendy) od operacji odczytujących dane (zapytania) \cite{MS_CQRS}.
 W zaimplementowaniu tego wzorca użyto biblioteki \texttt{DispatchR}, która udostępnia mechanizm oparty o wzorzec mediatora pozwalający na obsługę komend i zapytań w sposób scentralizowany.
 Pozwala to na lepszą skalowalność i czytelność kodu. Zastosowanie tego wzorca w projekcie pokazano na przykładzie folderu \texttt{Routes} w module \texttt{Eider-Rider.Core}.
-\begin{lstlisting}[label=list:cqrsExample,caption=Przykład zastosowania wzorca CQRS w module Routes,style=folderview, basicstyle=\ttfamily\tiny]
+\begin{lstlisting}[label=list:cqrsExample,caption=Przykład zastosowania wzorca CQRS w module \texttt{Routes},style=folderview, basicstyle=\ttfamily\tiny]
 Eider-Rider.Core
 |-- Routes
 |   |-- Abstractions
@@ -141,7 +141,7 @@ W pewnym momencie rozwoju systemu liczba zależności między modułami rośnie 
 Mediator to behawioralny wzorzec projektowy pozwalający zredukować sprzężenie pomiędzy komponentami programu poprzez zmuszenie ich do komunikacji za pośrednictwem obiektu zwanego mediatorem.
 Jak wspomniano przy opisie wzorca CQRS, mediator został wykorzystany do scentralizowanej obsługi komend i zapytań.
 Mediator ułatwia modyfikację, rozszerzanie i~ponowne wykorzystanie komponentów.
-\begin{figure}[h]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[scale=1.2]{rys03/Mediator_comparison.pdf}
 	\caption{Przykład zastosowania wzorca mediatora}
@@ -181,7 +181,7 @@ internal sealed class CreateCarCommandHandler : IRequestHandler<CreateCarCommand
 Na przykładzie przedstawionym na rysunku \ref{fig:mediator_sequence} pokazano jak przebiega interakcja pomiędzy kontrolerem, mediatorem oraz odpowiednim handlerem obsługującym komendę oraz bazą danych.
 Klient wysyła żądanie w postaci \texttt{CreateCarRequest} do kontrolera \texttt{CarController}, który przekłada je na komendę \texttt{CreateCarCommand} i przekazuje do mediatora za pomocą jego metody \texttt{Send}.
 Mediator następnie przekazuje komendę do odpowiedniego handlera posiadającego metodę \texttt{Handle}, która realizuje logikę biznesową związaną z tworzeniem samochodu.
-\begin{figure}[h]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[scale=.65]{rys03/Mediator_sequence.pdf}
 	\caption{Diagram interakcji mediatora na przykładzie funkcji tworzenia samochodu}
@@ -268,7 +268,10 @@ Zaczyna się ona od uruchomienia zapytania i zdefiniowania docelowego formatu wy
             [...]
 \end{lstlisting}
 Zapytanie SQL \ref{list:sqlClosestNodes} zaczyna się od zbudowania wierzchołków grafu na podstawie tabeli \texttt{ds\_2po\_4pgr}. 
-Są z niej pobierane węzły \texttt{source} i \texttt{target} oraz ich współrzędne. Punkty są oznaczone jako WGS84. UNION łączy i usuwa powtórzenia.
+Są z niej pobierane węzły \texttt{source} i \texttt{target} oraz ich współrzędne. 
+ % TO DO: Punkty są oznaczone jako WGS84. 
+Punkty reprezentowane są w układzie WGS84 (EPSG:4326).
+UNION łączy i usuwa powtórzenia.
 Pasażer w interfejsie użytkownika może wybrać miejsce niebędące węzłem grafu.Tworzona jest więc para węzłów \texttt{q} najbliższych pasażerowi. 
 Dwa podzapytania wybierają węzły najbliższe punktowi początkowemu i końcowemu pasażera. 
 Operator \texttt{<->}, pochodzący z rozszerzenia \texttt{PostGIS}, służy do obliczania odległości między geometriami w przestrzeni 2D.
@@ -291,7 +294,7 @@ q AS (
 ),
 \end{lstlisting}
 Podobnie jak w poprzednim zapytaniu, tutaj również należy wybrać węzły najbliższe punktom startowym i końcowym tras kandydujących.
-Z racji na to, iż tras kandydujących jest wiele, wymagane było użycie \texttt{CROSS JOIN LATERAL}, które wykonuje zapytanie dla każdego wiersza tabeli z danymi trasy.
+Z racji istnienia wielu kandydujących tras wymagane było użycie \texttt{CROSS JOIN LATERAL}, które wykonuje zapytanie dla każdego wiersza tabeli z~danymi trasy.
 \begin{lstlisting}[label=list:sqlClosestRouteNodes,caption=Wybór węzłów najbliższych punktom tras,style=sqlstyle]
     candidates AS (
         SELECT route."Id" AS route_id,
@@ -309,7 +312,7 @@ Z racji na to, iż tras kandydujących jest wiele, wymagane było użycie \textt
         WHERE route."Id" = ANY({candidateIds})
     ),
 \end{lstlisting}
-W kawałku kodu przedstawionego na listingu \ref{list:sqlDistCalc} realizowany jest krok 5.\ algorytmu, czyli obliczana jest odległość rzeczywistej drogi dojazdu w sieci drogowej przy użyciu algorytmu Dijkstry.
+W kawałku kodu przedstawionym na listingu \ref{list:sqlDistCalc} realizowany jest krok 5.\ algorytmu, czyli obliczana jest odległość rzeczywistej drogi dojazdu w sieci drogowej przy użyciu algorytmu Dijkstry.
 Drogi traktowane są jako graf nieskierowany (zachowanie określone przez ostatni parametr funkcji \texttt{pgr\_dijkstraCost} - \texttt{directed := false})
 ze względu na to, iż pieszych nie obowiązują kierunki ruchu drogowego, mają jedynie trzymać się prawej strony drogi.
 W~przypadku, gdy początek trasy jest tym samym węzłem, co punkt startowy pasażera, przypisywany jest koszt 0, obsługuje to fragment kodu z użyciem operatora \texttt{UNION ALL}.
@@ -346,6 +349,7 @@ leg2 AS (
 )
 \end{lstlisting}
 Końcowe zapytanie \texttt{SELECT} sumuje koszty obu odcinków trasy, sortuje wyniki rosnąco, a \texttt{LIMIT 1} zostawia trasę o najmniejszym koszcie.
+% TO DO: czy pgr_dijkstraCost dobrze radzi sobie z punktami w układzie WGS84? Ten układ nie jest metryczny (współrzędne podawane są w stopniach i minutach). Zwykle tam, gdzie wylicza się odległości stosuje się układy metryczne, jak EPSG:2180.
 \begin{lstlisting}[label=list:sqlFinish,caption=Zsumowanie kosztów i wybór najlepszej trasy,style=sqlstyle]
 SELECT
     c.route_id AS "RouteId",
@@ -380,13 +384,13 @@ Jeśli zwrócono ID trasy, następuje zmapowanie danych trasy z bazy danych na o
 private sealed record RouteDistance(Guid RouteId, double TotalDistance);
 \end{lstlisting}
 \section{Opis algorytmu wyznaczania tras}
-Algorytm wyznaczania tras znajduje się w klasie \texttt{RouteCalculator.cs}. 
+Algorytm wyznaczania tras zamieszczono w klasie \texttt{RouteCalculator.cs}. 
 Wyznacza on trasę o najmniejszej sumie kosztów krawędzi oraz oblicza jej długość i przebieg.
 Metoda \texttt{CalculateRouteAsync} tej klasy jest wywoływana w metodzie \texttt{Handle} klasy \texttt{CreateRouteCommandHandler} przy tworzeniu trasy przez kierowcę.
-Sam przebieg trasy jest zapisywane w bazie danych.
-Dzięki temu przy sprawdzeniu proponowanej przez system trasy minimalizowane jest opóźnienie wynikające z konieczności przeliczenia trasy na żądanie użytkownika.
+Sam przebieg trasy jest zapisywany w bazie danych.
+Stąd przy sprawdzeniu proponowanej przez system trasy minimalizowane jest opóźnienie wynikające z konieczności przeliczenia trasy na żądanie użytkownika.
 
-Metodzie przekazywany jest obiekt \texttt{RouteLengthCalculationRequest} zawierający punkt początkowy i końcowy trasy,
+Metodzie przekazywany jest obiekt \texttt{RouteLengthCalculationRequest}, zawierający punkt początkowy i końcowy trasy.
 Wynikiem działania jest obiekt \texttt{CalculatedRoute}, zawierający długość trasy oraz jej przebieg w postaci obiektu \texttt{LineString} z biblioteki \texttt{NetTopologySuite}.
 \newpage
 \begin{lstlisting}[label=list:routeCalcRecords,caption=Obiekty wykorzystywane do wyznaczania trasy,style=sharpcstyle]

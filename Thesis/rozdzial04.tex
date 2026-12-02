@@ -41,7 +41,7 @@ Eider-Rider.Api
 
 Samo API zostało zaprojektowane w podejściu minimalnym \cite{MS_APIS}. 
 Jest to uproszczone, wysokowydajne podejście do tworzenia interfejsów API z minimalnym kodem i konfiguracją.
-W każdym kontrolerze znajduje się metoda rejestrująca punkty końcowe obsługiwane przez dany kontroler, w której definiowane są również role użytkowników mające dostęp do poszczególnych punktów końcowych.
+W~każdym kontrolerze znajduje się metoda rejestrująca punkty końcowe obsługiwane przez dany kontroler, w której definiowane są również role użytkowników mające dostęp do poszczególnych punktów końcowych.
 Przykład takiej metody pokazano na listingu \ref{list:mapEndpointsExample}.
 
 \begin{lstlisting}[label=list:mapEndpointsExample,caption=Przykład rejestracji punktów końcowych,style=sharpcstyle]
@@ -289,7 +289,7 @@ Eider-Rider.Persistence
 \end{lstlisting}
 
 Na podstawie zdefiniowanych encji w projekcie \texttt{Eider-Rider.Persistence} stworzono diagram związków klas encji przedstawiony na rysunku \ref{fig:entity-class-diagram}.
-\begin{figure}[h]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[width=\linewidth]{rys04/CLASS_ER-v2_coupled.pdf}
 	\caption{Diagram związków klas encji}
@@ -425,9 +425,10 @@ Pokazano to na rysunku \ref{fig:impl_register_login}.
 \begin{figure}[htb]
   \centering
 \begin{tabular}{ll}
-    a) \vtop{\vskip-2ex\hbox{{\includegraphics[width=.48\linewidth]{rys04/Register_view.png}}}}
+    a) & b) \\
+		\vtop{\vskip-2ex\hbox{{\includegraphics[width=.48\linewidth]{rys04/Register_view.png}}}}
     &
-  b)  \vtop{\vskip-2ex\hbox{{\includegraphics[width=.48\linewidth]{rys04/Login_view.png}}}}
+   \vtop{\vskip-2ex\hbox{{\includegraphics[width=.48\linewidth]{rys04/Login_view.png}}}}
 	\end{tabular}
   \caption{Widoki: a) rejestracji, b) logowania.}
   \label{fig:impl_register_login}
@@ -446,33 +447,35 @@ W~przypadku zaakceptowanej przez kierowcę rezerwacji, pasażer otrzymuje równi
 
 \begin{figure}[htb]
 	\centering
-	\includegraphics[width=0.8\linewidth]{rys04/Passenger_route_found_view.png}
+	\includegraphics[width=0.75\linewidth]{rys04/Passenger_route_found_view.png}
 	\caption{Widok znalezionej trasy}
 	\label{fig:impl_passenger_route_found_view}
 \end{figure}
-\clearpage
 \begin{figure}[htb]
 	\centering
 	\includegraphics[width=0.65\linewidth]{rys04/Passenger_reservation_confirmed_view_cropped.png}
 	\caption{Widok rezerwacji po potwierdzeniu}
 	\label{fig:impl_passenger_reservation_confirmed_view}
 \end{figure}
+\clearpage
 Strona kierowcy przedstawiona na rysunku \ref{fig:impl_driver_main_page_cropped} jest bardzo podobna do strony głównej pasażera.
-Różni się ona tym, że panel po lewej stronie mapy ma dodatkowe opcje związane z ustaleniem detali trasy, takich jak między innymi umowna nazwa puntu odbioru (np.\ Parking pod sklepem).
+Różni się ona tym, że panel po lewej stronie mapy ma dodatkowe opcje związane z ustaleniem detali trasy, takich jak między innymi umowna nazwa puntu odbioru (np.\ Parking pod sklepem). 
+Podobnie jak w przypadku strony pasażera, strona kierowcy posiada przycisk do przeglądania rezerwacji.
+Kierowca jednak ma możliwość wyświetlenia rezerwacji na jego oferty przejazdu oraz na zmianę statusów tych rezerwacji co pokazano na rysunku \ref{fig:impl_driver_views} a).
 \begin{figure}[htb]
 	\centering
-	\includegraphics[width=0.75\linewidth]{rys04/Driver_view.png}
+	\includegraphics[width=0.72\linewidth]{rys04/Driver_view.png}
 	\caption{Strona główna kierowcy}
 	\label{fig:impl_driver_main_page_cropped}
 \end{figure}
-Podobnie jak w przypadku strony pasażera, strona kierowcy posiada przycisk do przeglądania rezerwacji.
-Kierowca jednak ma możliwość wyświetlenia rezerwacji na jego oferty przejazdu oraz na zmianę statusów tych rezerwacji co pokazano na rysunku \ref{fig:impl_driver_views} a).
+
 
 \begin{figure}[htb]
   \centering
   \begin{tabular}{ll}
-    a) \vtop{\vskip-2ex\hbox{\includegraphics[width=.48\linewidth]{rys04/Driver_reservations_view_cropped.png}}} &
-    b) \vtop{\vskip-2ex\hbox{\includegraphics[width=.48\linewidth]{rys04/Driver_car_view_cropped.png}}}
+    a) & b) \\
+		\vtop{\vskip-2ex\hbox{\includegraphics[width=.48\linewidth]{rys04/Driver_reservations_view_cropped.png}}} &
+    \vtop{\vskip-2ex\hbox{\includegraphics[width=.48\linewidth]{rys04/Driver_car_view_cropped.png}}}
   \end{tabular}
   \caption{Widoki kierowcy: a) rezerwacji na trasy, b) danych samochodu.}
   \label{fig:impl_driver_views}
@@ -487,8 +490,9 @@ Bierze on pod uwagę dystans do przebycia, spalanie, cenę paliwa oraz liczbę o
 \begin{figure}[htb]
   \centering
   \begin{tabular}{ll}
-    a) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.45]{rys04/Driver_routes_view_cropped.png}}} &
-    b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.45]{rys04/Driver_route_details_view_cropped.png}}}
+    a) & b) \\
+		\vtop{\vskip-2ex\hbox{\includegraphics[scale=0.45]{rys04/Driver_routes_view_cropped.png}}} &
+    \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.45]{rys04/Driver_route_details_view_cropped.png}}}
   \end{tabular}
   \caption{Widoki tras i ich detali: a) widok tras kierowcy, b) widok przebiegu trasy i kalkulatora.}
   \label{fig:impl_driver_routes}

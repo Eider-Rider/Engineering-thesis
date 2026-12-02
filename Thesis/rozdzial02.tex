@@ -1,6 +1,6 @@
 \chapter{Analiza wymagań i projekt systemu}
 \section{Przegląd istniejących rozwiązań}
-Aplikacje wymienione we wstępie poddano głębszej analizie. Pozwoliła ona zidentyfikować mocne i słabe strony aplikacji dała inspirację do sprecyzowania wymagań do własnego systemu. Poniżej przedstawiono wyniki tej analizy.
+Aplikacje wymienione we wstępie poddano głębszej analizie. Pozwoliła ona zidentyfikować mocne i słabe strony aplikacji dała inspirację do sprecyzowania wymagań do własnego systemu. 
 \subsection{BlaBlaCar}
 \textbf{BlaBlaCar} to jedna z największych platform do organizowania wspólnych przejazdów na świecie. 
 Pozwala ona użytkownikom na oferowanie i wyszukiwanie przejazdów, a także ocenianie kierowców i pasażerów. 
@@ -12,8 +12,8 @@ Przykładowe ekrany aplikacji inOneCar przedstawiono na rysunku~\ref{fig:blablac
 \begin{figure}[htb]
 \centering
 \begin{tabular}{ll}
-a) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.15]{rys02/BlaBlaCar2.png}}} & 
-b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.15]{rys02/BlaBlaCar1.png}}}
+a) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.16]{rys02/BlaBlaCar2.png}}} & 
+b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.16]{rys02/BlaBlaCar1.png}}}
 \end{tabular}
   \caption{Ekrany aplikacji BlaBlaCar: a) ekran główny, b) wybór wariantu przejazdu \cite{BlaBlaCarApp}.}
   \label{fig:blablacar-screens}
@@ -26,14 +26,14 @@ Jednakże, w przeciwieństwie do BlaBlaCar, InOneCar nie pobiera opłat za korzy
 Problemem tej platformy jest brak swobody w oferowaniu przejazdów. Kierowcy mogą oferować przejazdy wyłącznie na trasach, które zostały wcześniej zdefiniowane
 przez administratorów systemu. Jak wspomniano we wstępie, kryterium stworzenia ,,korytarza'' jest wystarczająca liczba zgłoszeń kierowców i~pasażerów na danej trasie. 
 W przypadku braku wystarczającej liczby zgłoszeń, kierowcy nie mogą oferować przejazdów na tej trasie. Zdecydowanie ogranicza to swobodę kierowców w oferowaniu przejazdów
-na mało popularnych trasach, co pogarsza sytuację wykluczenia komunikacyjnego w mniejszych miejscowościach.
-Przykładowe ekrany aplikacji inOneCar przedstawiono na rysunku~\ref{fig:inonecar-screens}.
+na mało popularnych trasach, co pogarsza sytuację wykluczenia komunikacyjnego w~mniejszych miejscowościach.
+Przykładowe ekrany aplikacji przedstawiono na rysunku~\ref{fig:inonecar-screens}.
 
 \begin{figure}[htb]
 \centering
 \begin{tabular}{ll}
-a) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.15]{rys02/InOneCar1.png}}} & 
-b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.15]{rys02/InOneCar2.png}}}
+a) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.16]{rys02/InOneCar1.png}}} & 
+b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.16]{rys02/InOneCar2.png}}}
 \end{tabular}
   \caption{Ekrany aplikacji inOneCar: a) lista nadchodzących przejazdów, b) komunikat o niedostępności usługi na danym obszarze \cite{InOneCarApp}.}
   \label{fig:inonecar-screens}
@@ -61,11 +61,11 @@ W~przypadku akceptacji rezerwacji, pasażer otrzymuje dane kontaktowe do kierowc
 % przykładowy materiał może Pan znaleźć na stronie: https://www.cybermedian.com/mastering-traceability-a-comprehensive-guide-to-sysml-requirement-diagrams-with-visual-paradigm/
 % 
 \subsection{Diagram wymagań UML}
-Na podstawie powyższego opisu stworzono diagram wymagań jak na rysunku~\ref{fig:requirements-diagram}. 
+Na podstawie powyższego opisu stworzono diagram wymagań jak na rysunku~\ref{fig:requirements-diagram} wykorzystając przy tym notację diagramu przypadków użycia. 
 % TO DO: Proszę starać się omijać sformułowania "na poniższym" bo rysunki mogą "pływać"
-Wyodrębniono w nim 2 aktorów: kierowcę i pasażera. Kierowca jest powiązany z wymaganiami dotyczącymi tworzenia ofert przejazdów oraz tworzenia rezerwacji, natomiast pasażer z wymaganiami dotyczącymi wyszukiwania przejazdów i tworzenia rezerwacji.
+Wyodrębniono w nim 2 aktorów: kierowcę i~pasażera. Kierowca jest powiązany z wymaganiami dotyczącymi tworzenia ofert przejazdów oraz tworzenia rezerwacji, natomiast pasażer z wymaganiami dotyczącymi wyszukiwania przejazdów i tworzenia rezerwacji.
 % TO DO: diagram przerysowałem w drawio. źródła są na repozytorium. Pozostałe diagramy można też przerysować używając tego narzędzia.
-Diagram wymagań systemu jest jedynie poglądowym zestawem funkcji oferowanymi przez program, stąd brak szczegółowych opisów poszczególnych przypadków użycia.
+Diagram wymagań systemu jest jedynie poglądowym zestawem oczekiwanych funkcji, stąd brak szczegółowych opisów poszczególnych przypadków użycia.
 \begin{figure}[htb]
 	\centering
 	\includegraphics[scale=1]{rys02/Use_case_diagram_upscaled-01}
@@ -100,7 +100,7 @@ Diagram wymagań systemu jest jedynie poglądowym zestawem funkcji oferowanymi p
 Bazując na powyższych wymaganiach funkcjonalnych oraz niefunkcjonalnych, zaprojektowano architekturę systemu, koncepcyjny model bazy danych oraz makiety interfejsu graficznego.
 \subsection{Architektura i projekt systemu}
 System zaprojektowano w oparciu o architekturę klient-serwer, w której aplikacja internetowa pełni rolę klienta HTTP, a serwer obsługuje logikę biznesową i przechowuje dane w bazie danych.
-Sam serwer został podzielony na kilka modułów, z których każdy odpowiada za określoną funkcjonalność systemu \cite{CLEAN_ARCHITECTURE}.
+Sam serwer został podzielony na kilka modułów realizujących określone funkcje systemu \cite{CLEAN_ARCHITECTURE}.
 
 Wszystkie zapytania klienta HTTP do autoryzowanych punktów końcowych są uwierzytelniane za pomocą JWT (ang.~\emph{JSON Web Token}), 
 który weryfikuje tożsamość użytkownika i jego uprawnienia do korzystania z wymaganych funkcji.
@@ -119,7 +119,7 @@ Posiada on 2 podmoduły:
 Komunikacja z bazą danych odbywa się za pomocą klas zdefiniowanych w module \texttt{Persistence}.
 Głównym zadaniem tego modułu jest definiowanie oraz mapowanie obiektów na tabele w bazie danych, generowanie danych testowych i wykonywanie migracji bazy danych.
 
-\begin{figure}[h]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[scale=1]{rys02/Architecture_diagram_transparent-01}
 	\caption{Diagram architektury systemu}
@@ -127,15 +127,15 @@ Głównym zadaniem tego modułu jest definiowanie oraz mapowanie obiektów na ta
 \end{figure}
 
 \subsection{Model danych}
-Aby zrealizować wymagane funkcje systemu, zaprojektowano bazę danych, której model fizyczny przedstawiono na rysunku \ref{fig:entity-relationship-diagram}.
+Aby zrealizować wymagane funkcje systemu, zaprojektowano bazę danych, której uogólniony model fizyczny przedstawiono na rysunku \ref{fig:entity-relationship-diagram}.
 Składa się ona z 5 tabel, które przechowują informacje o użytkownikach, tokenach odświeżania, pojazdach, trasach i rezerwacjach.
 Same encje oraz ich związki zostały zdefiniowane w module \texttt{Persistence} za pomocą ORM (ang.~\emph{Object-Relational Mapper}).
-Dzięki mechanizmowi migracji, pozwala na automatyczne generowanie i aktualizowanie struktury tabel w bazie danych bezpośrednio na podstawie kodu źródłowego.
+Dzięki mechanizmowi migracji, pozwala na automatyczne generowanie i~aktualizowanie struktury tabel w bazie danych bezpośrednio na podstawie kodu źródłowego.
 
-\begin{figure}[h]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[scale=1]{rys02/Conceptual_model.pdf}
-	\caption{Diagram związków encji w bazie danych}
+	\caption{Uogólniony model fizyczny bazy danych}
 	\label{fig:entity-relationship-diagram}
 \end{figure}
 
@@ -148,15 +148,16 @@ Niezalogowany użytkownik trafia na widok ekranu startowego \ref{fig:start-view}
 Widok rejestracji zawiera pola do wprowadzenia numeru telefonu, adresu e-mail oraz hasła. 
 Ponadto, użytkownik musi wybrać odpowiednią rolę w systemie, kierowcę lub pasażera.
 Widok logowania pokazuje jedynie pola do wprowadzenia danych uwierzytelniających oraz przycisk logowania.
+
 Po zalogowaniu, w zależności od roli użytkownika, jest on przekierowywany do odpowiedniego widoku interfejsu.
-Widok interfejsu pasażera przedstawiono na rysunku \ref{fig:passenger-view}, natomiast widok interfejsu kierowcy na rysunku \ref{fig:driver-view}.
+Widok dla pasażera przedstawiono na rysunku \ref{fig:passenger-view}, natomiast widok dla kierowcy na rysunku \ref{fig:driver-view}.
 Widok pasażera może wyświetlić dwa pomniejsze widoki, ukazane na rysunku \ref{fig:passenger-mini-views}. 
 Pierwszy z~nich wyświetla złożone rezerwacje, ich statusy, dane kierowcy oraz pozostałe ważne informacje, takie jak miejsce i czas odjazdu, pozwala on również na odwołanie rezerwacji.
 Drugi służy do złożenia rezerwacji lub odrzucenia znalezionej trasy.
-W przypadku widoku kierowcy \ref{fig:driver-view}, może on pokazać 3 pomniejsze widoki, ukazane na rysunku \ref{fig:driver-mini-views}.
+W~przypadku widoku kierowcy \ref{fig:driver-view}, może on pokazać 3 pomniejsze widoki, ukazane na rysunku \ref{fig:driver-mini-views}.
 Pierwszy pozwala na edycję oraz obejrzenie informacji o samochodzie. Drugi pozwala na zarządzanie trasami, w tym wyznaczenie jak najlepszej trasy.
 Trzeci jest podobny do widoku rezerwacji pasażera, jednak w przypadku kierowcy, może on potwierdzić rezerwacje lub je odrzucić.
-\begin{figure}[h]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[width=0.8\linewidth]{rys02/Widok_startowy.png}
 	\caption{Widok ekranu startowego}
@@ -167,15 +168,15 @@ Trzeci jest podobny do widoku rezerwacji pasażera, jednak w przypadku kierowcy,
 \begin{figure}[htb]
 \centering
 \begin{tabular}{ll}
-a) 
+a) & b) \\
 \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.55]{rys02/Widok_rejestracji.png}}} &
-b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.55]{rys02/Widok_logowania.png}}}
+\vtop{\vskip-2ex\hbox{\includegraphics[scale=0.55]{rys02/Widok_logowania.png}}}
 \end{tabular}
   \caption{Widoki: a) rejestracji, b) logowania.}
   \label{fig:register-login-views}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[width=0.8\linewidth]{rys02/Widok_pasazera.png}
 	\caption{Widok interfejsu pasażera}
@@ -185,15 +186,15 @@ b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.55]{rys02/Widok_logowania.png}
 \begin{figure}[htb]
 \centering
 \begin{tabular}{ll}
-a) 
+a) & b) \\
 \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.55]{rys02/Widok_rezerwacji_pasazer.png}}} &
-b) \vtop{\vskip-2ex\hbox{\includegraphics[scale=0.55]{rys02/Widok_znalezionej_trasy.png}}}
+\vtop{\vskip-2ex\hbox{\includegraphics[scale=0.55]{rys02/Widok_znalezionej_trasy.png}}}
 \end{tabular}
   \caption{Pomniejsze widoki pasażera: a) rezerwacji, b) znalezionej trasy.}
   \label{fig:passenger-mini-views}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htb]
 	\centering
 	\includegraphics[width=0.8\linewidth]{rys02/Widok_kierowcy.png}
 	\caption{Widok interfejsu kierowcy}

@@ -3,7 +3,7 @@
 W celu przeprowadzenia testów aplikacji, konieczne było stworzenie dodatkowego projektu o nazwie \texttt{Eider-Rider.Tests}. 
 Zawiera on testy jednostkowe oraz integracyjne. Zostały one zrealizowane przy użyciu framework'a \texttt{xUnit.v3} w wersji \texttt{4.0.3}. 
 Testy akceptacyjne znajdują się w projekcie \texttt{Eider-Rider.App}, użyto do tego \texttt{Selenium WebDriver}.
-Strukturę projektu z testami przedstawiono na listingu \ref{list:testStructure}
+Strukturę projektu z~testami przedstawiono na listingu \ref{list:testStructure}
 
 \begin{lstlisting}[label=list:testStructure,caption=Struktura projektu z testami,style=folderview,basicstyle=\ttfamily\tiny]
 Eider-Rider.Tests
@@ -60,23 +60,23 @@ Plik lub folder & Opis \\ \hline\hline
 \texttt{TestDbContextFactory.cs}
 & Tworzy kontekst bazy danych oparty na osobnej, tymczasowej bazie w pamięci. \\ \hline
 \texttt{IdentityTestServices.cs}
-& Konfiguruje usługi ASP.NET Core Identity w kontenerze testowym i udostępnia testową usługę tokenów. \\ \hline
+& Konfiguruje usługi ASP.NET Core Identity w kontenerze testowym i~udostępnia testową usługę tokenów. \\ \hline
 \texttt{CoreTestData.cs}
 & Zawiera metody tworzące dane testowe takie jak użytkownicy, trasy, rezerwacje, pojazdy i punkty geograficzne. \\ \hline
 \end{tabularx}
 \end{table}
 \newpage
 \subsection{Testy jednostkowe}
-Zakres testów jednostkowych opisano krótko w tabeli \ref{tab:unit_tests_scenarios}.
+Zakres testów jednostkowych opisano krótko w tabeli \ref{tab:unit_tests_scenarios}, przykład pokazano na listingu~\ref{list:unitTestExample}.
 \begin{table}[htb]
 \small
 \centering
 \caption{Scenariusze testów jednostkowych}
 \label{tab:unit_tests_scenarios}
-\begin{tabularx}{\linewidth}{|l|X|} \hline
+\begin{tabularx}{\linewidth}{|p{4.cm}|X|} \hline
 Scenariusz & Opis \\ \hline\hline
 Generowanie tokenów
-& Weryfikacja poprawności tokenu dostępu i jego danych oraz unikalność i terminy ważności tokenów odświeżających. \\ \hline
+& Weryfikacja poprawności tokenu dostępu i jego danych oraz unikalność i~terminy ważności tokenów odświeżających. \\ \hline
 Obsługa tokenów odświeżających
 & Odnajdywanie użytkownika dla ważnego tokenu, odrzucanie tokenów nieznanych lub wygasłych oraz wydawanie nowego tokenu. \\ \hline
 Zarządzanie samochodem
@@ -84,18 +84,18 @@ Zarządzanie samochodem
 Tworzenie i usuwanie rezerwacji
 & Tworzenie rezerwacji ze statusem oczekującym, obsługa nieistniejącej trasy oraz usuwanie rezerwacji z uwzględnieniem jej właściciela. \\ \hline
 Pobieranie rezerwacji
-& Filtrowanie rezerwacji według pasażera, trasy i kierowcy oraz ukrywanie numeru telefonu kierowcy aż do zaakceptowania przez niego rezerwacji. \\ \hline
+& Filtrowanie rezerwacji według pasażera, trasy i~kierowcy oraz ukrywanie numeru telefonu kierowcy aż do zaakceptowania przez niego rezerwacji. \\ \hline
 Aktualizacja rezerwacji
 & Sprawdzenie uprawnień kierowcy, obecności samochodu i dostępności miejsc, a także poprawnej zmiany statusu i punktów odbioru oraz docelowego. \\ \hline
 Pobieranie i usuwanie tras
-& Pobieranie tras oraz ich współrzędnych, obsługa nieistniejącej trasy i sprawdzenie możliwości jej usunięcia tylko przez właściciela. \\ \hline
+& Pobieranie tras oraz ich współrzędnych, obsługa nieistniejącej trasy i~sprawdzenie możliwości jej usunięcia tylko przez właściciela. \\ \hline
 Dopasowywanie tras
 & Przekazanie zapytania i tokenu anulowania do usługi dopasowującej trasy. \\ \hline
 Obsługa użytkowników
-& Pobieranie danych profilu oraz obsługi przypadku, gdy użytkownik o podanym identyfikatorze nie istnieje. \\ \hline
+& Pobieranie danych profilu oraz obsługi przypadku, gdy użytkownik o~podanym identyfikatorze nie istnieje. \\ \hline
 Rejestracja i logowanie
 & Utworzenie konta z przypisaną rolą i tokenami, poprawne logowanie oraz odrzucanie nieistniejącego użytkownika i błędnego hasła. \\ \hline
-Odświeżanie tokenów w procesie uwierzytelniania
+Odświeżanie tokenów w~procesie uwierzytelniania
 & Odrzucanie nieprawidłowego tokenu lub tokenu przypisanego do nieistniejącego użytkownika oraz wydawanie nowych tokenów dla poprawnego użytkownika. \\ \hline
 \end{tabularx}
 \end{table}
@@ -127,7 +127,7 @@ Testy integracyjne objęły przypadki opisane w tabeli \ref{tab:integration_test
 \centering
 \caption{Scenariusze testów integracyjnych}
 \label{tab:integration_tests_scenarios}
-\begin{tabularx}{\linewidth}{|l|X|} \hline
+\begin{tabularx}{\linewidth}{|p{4cm}|X|} \hline
 Scenariusz & Opis \\ \hline\hline
 Autoryzacja punktów końcowych
 & Weryfikacja odrzucania żądań anonimowych i nieprawidłowych tokenów oraz blokowania użytkowników z niewłaściwą rolą. \\ \hline
@@ -202,7 +202,7 @@ RegistrationNumber: "PLE-2KDR"
 UpdatedAt: 2026-11-24 22:51:12.414905 +00:00
 \end{lstlisting}
 Zmiana danych powiodła się. Dane samochodu się zmieniły, a pole \texttt{UpdatedAt} zmieniło swoją wartość, odzwierciedlając czas ostatniej aktualizacji.
-\newpage
+
 \section{Wdrożenie}
 W tej sekcji opisano proces uruchomienia aplikacji na środowisku lokalnym. 
 Sprecyzowane zostały wymagania systemowe, konfiguracja środowiska oraz kroki niezbędne do wdrożenia bazy danych, REST API i aplikacji internetowej.
