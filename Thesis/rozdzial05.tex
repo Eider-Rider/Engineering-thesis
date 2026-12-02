@@ -162,8 +162,7 @@ Testy te objęły następujące przypadki:
 \item[Usuwanie trasy] -- weryfikacja, że trasę może usunąć wyłącznie kierowca będący jej właścicielem.
 \item[Rejestracja i logowanie] -- sprawdzenie rejestracji użytkownika, logowania oraz dostępu do profilu z użyciem tokenu uwierzytelniającego.
 \item[Odświeżanie tokenów] -- weryfikacja wydawania nowego zestawu tokenów oraz możliwości dalszego korzystania z chronionego punktu końcowego.
-
-
+\end{description}
 
 
 %\begin{table}[htb]
@@ -244,10 +243,10 @@ Zmiana danych powiodła się. Dane samochodu się zmieniły, a pole \texttt{Upda
 W tej sekcji opisano proces uruchomienia aplikacji na środowisku lokalnym. 
 Sprecyzowane zostały wymagania systemowe, konfiguracja środowiska oraz kroki niezbędne do wdrożenia bazy danych, REST API i aplikacji internetowej.
 \subsection{Wymagania systemowe i konfiguracja środowiska}
-Aplikacja internetowa, serwer oraz baza danych były uruchamiane oraz testowane na procesorze w architekturze \texttt{x86\_64} oraz systemie operacyjnym z rodziny Linux. 
+Aplikacja internetowa, serwer oraz baza danych były uruchamiane oraz testowane na procesorze w~architekturze \texttt{x86\_64} oraz systemie operacyjnym z rodziny Linux. 
 Dzięki temu, że \texttt{ASP.NET} jest wieloplatformowy, serwer może być uruchomiony na różnych systemach operacyjnych i~rodzajach architektury procesora.
 Wymagane jest tylko posiadanie odpowiedniego środowiska uruchomieniowego CLR (ang.~\emph{Common Language Runtime}) zawartego w każdym SDK (ang.~\emph{Software Development Kit}) \texttt{.NET}.
-Aby je uruchomić, wymagane jest zainstalowanie narzędzi w wersjach nie starszych niż tych opisanych w tabeli \ref{tab:requiredTools}.
+Aby je uruchomić, wymagane jest zainstalowanie narzędzi w~wersjach nie starszych niż tych opisanych w tabeli \ref{tab:requiredTools}.
 \begin{table}[htb]
 \small
 \centering
@@ -273,7 +272,7 @@ Nazwa & Opis & Wersja \\ \hline\hline
 & System kontroli wersji do pobrania kodu źródłowego projektu. & \texttt{2.56} \\ \hline
 \end{tabularx}
 \end{table}
-\\
+
 Narzędzie \texttt{osm2po} jest wymagane tylko w przypadku potrzeby zwiększenia zakresu danych przestrzennych wykorzystywanych przez aplikację. 
 Należy wtedy pobrać dane drogowe ze strony \emph{GeoFabrik} \cite{GEOFABRIK_EUROPE} i przetworzyć je za pomocą tego narzędzia.
 \emph{GeoFabrik} udostępnia dane drogowe w formacie \texttt{.osm.pbf} (ang.~\emph{Protocolbuffer Binary Format}). 
