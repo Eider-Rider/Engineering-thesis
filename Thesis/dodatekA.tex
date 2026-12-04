@@ -1,2 +1,92 @@
 \chapter{Instrukcja wdrożeniowa}
+Repozytorium kodu aplikacji znajduje się na stronie \url{https://github.com/Eider-Rider/Eider-Rider-App}.
+Należy sklonować je oraz przejść do katalogu projektu za pomocą poleceń:
+\begin{lstlisting}[style=folderView]
+git clone https://github.com/Eider-Rider/Eider-Rider-App.git
+cd Eider-Rider-App
+\end{lstlisting}
+Po zainstalowaniu odpowiednich narzędzi (podane w tabelach \ref{tab:narzedzia-back}, \ref{tab:narzedzia-front}, \ref{tab:narzedzia-db}), serwer można uruchomić za pomocą poleceń: 
+\begin{lstlisting}[label=list:buildAndStartServer,style=folderView]
+dotnet build
+dotnet run --project Eider-Rider.Api
+\end{lstlisting}
+Rozszerzenia powinny zainstalować się automatycznie, jeśli jednak baza danych nie zawiera odpowiednich rozszerzeń, uruchomienie aplikacji nie powiedzie się. 
+Należy wtedy wykonać polecenia SQL:
+\begin{lstlisting}[label=list:sqlExtensions, style=sqlstyle]
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgrouting;
+\end{lstlisting}
+Przed przystąpieniem do użytkowania aplikacji należy również wczytać dane dróg do bazy danych. Zrobić to można poniższym poleceniem, wpisując w miejscu \texttt{<path-to-file>} ścieżkę do pliku SQL zawierającego te dane.
+Repozytorium zawiera przygotowany plik SQL z danymi dróg województwa dolnośląskiego, który można wykorzystać do wczytania danych do bazy.
+\begin{lstlisting}[label=list:loadRoadData,style=folderView]
+psql -v ON_ERROR_STOP=1 \
+  -h localhost -p 5432 -U postgres -d EiderRider -W \
+  -f ./ds_2po_4pgr.sql
+\end{lstlisting}
+Uruchomienie aplikacji internetowej wymaga jedynie zainstalowania zależności za pomocą \texttt{npm} i uruchomienia samej aplikacji.
+Czynności te można wykonać wydając poniższe polecenie w~katalogu \texttt{Eider-Rider.App}.
+\begin{lstlisting}[label=list:npmCommands,style=folderView]
+cd Eider-Rider.App # przejście do katalogu aplikacji internetowej
+npm install
+npm run dev
+\end{lstlisting}
+Po wykonaniu tych poleceń w konsoli powinny pojawić się informacje o instalacji pakietów oraz uruchomieniu aplikacji internetowej.
+Dostęp do aplikacji jest możliwy przez większość przeglądarek internetowych pod adresem \texttt{http://localhost:5173/}.
+Po wejściu na stronę można korzystać z oferowanych funkcji.
 \section{Realizacja przypadku użycia: Pasażer rezerwuje przejazd}
+Po wejściu na stronę aplikacji internetowej, użytkownikowi zostaje wyświetlona strona logowania i rejestracji.
+W celu zorganizowania przejazdu, użytkownik musi najpierw zarejestrować się jako kierowca, a następnie zalogować się na nowo utworzone konto.
+Przykład przebiegu rejestracji i~logowania użytkownika przedstawiono na rysunku \ref{fig:man_register_login}.
+Po zalogowaniu się użytkownik zostaje przekierowany na stronę główną aplikacji. 
+Na zielonym pasku na górze pojawiają się trzy ikony. 
+Pierwsza od lewej wyświetli rezerwacje na nasze trasy, druga umożliwia wprowadzenie danych o samochodzie, natomiast prawa ikona pozwala na wyznaczenie proponowanej trasy i~podziału kosztów przejazdu.
+Aby stworzyć ofertę przejazdu, należy wybrać na mapie punkt początkowy i~docelowy trasy, nazwać orientacyjnie nazwy miejsc i określić godzinę odjazdu oraz prognozowany czas przyjazdu.
+Po wprowadzeniu informacji należy wcisnąć przycisk \emph{Create route}. Opisany proces przedstawiono na rysunku \ref{fig:man_driver_main_page}.
+
+Zanim pasażerowie będą mogli znaleźć przejazd, kierowca musi uzupełnić dane o swoim samochodzie. 
+Należy kliknąć ikonę samochodu, a następnie wprowadzić odpowiednie informacje, takie jak ogólny opis pojazdu, spalanie, numer rejestracyjny oraz ilość oferowanych miejsc.
+Po zatwierdzeniu, pasażerowie mogą złożyć rezerwację na stworzoną wcześniej trasę.
+W przypadku, gdy istnieją już rezerwacje na trasę, kierowca może je przeglądać i je zaakceptować, odrzucić lub oznaczyć jako zrealizowane.
+Wymienione widoki przedstawiono na rysunku \ref{fig:impl_driver_views}.
+\begin{figure}[htb]
+  \centering
+\begin{tabular}{ll}
+    a) & b) \\
+		\vtop{\vskip-2ex\hbox{{\includegraphics[width=.48\linewidth]{rysA/Manual_register_view.png}}}}
+    &
+   \vtop{\vskip-2ex\hbox{{\includegraphics[width=.48\linewidth]{rysA/Manual_login_view.png}}}}
+	\end{tabular}
+    \caption{Widoki: a) rejestracji, b) logowania.}
+  \label{fig:man_register_login}
+\end{figure}
+\begin{figure}[htb]
+	\centering
+	\includegraphics[width=0.72\linewidth]{rysA/Manual_driver_main.png}
+	\caption{Strona kierowcy}
+	\label{fig:man_driver_main_page}
+\end{figure}
+\begin{figure}[htb]
+  \centering
+  \begin{tabular}{ll}
+    a) & b) \\
+		\vtop{\vskip-2ex\hbox{\includegraphics[width=.48\linewidth]{rysA/Manual_car_details.png}}} &
+    \vtop{\vskip-2ex\hbox{\includegraphics[width=.48\linewidth]{rysA/Manual_reservations_view.png}}}
+  \end{tabular}
+  \caption{Widoki kierowcy: a) danych samochodu, b) rezerwacji na trasy.}
+  \label{fig:impl_driver_views}
+\end{figure}
+\clearpage
+Ostatnim widokiem potrzebnym do zorganizowania przejazdu jest widok proponowanej trasy i~kosztów paliwa przedstawiony na rysunku \ref{fig:man_driver_routes_and_fuel}.
+Po kliknięciu w ikonę trasy oraz wybraniu jednej ze stworzonych przez nas tras, wyświetlona zostaje proponowana trasa wraz z kalkulatorem kosztów paliwa.
+Aby obliczyć podział kosztów paliwa, należy wprowadzić faktyczną ilość przewożonych pasażerów oraz aktualną cenę paliwa. 
+Cena na osobę jest podawana natychmiast po wprowadzeniu wymaganych danych.
+\begin{figure}[htb]
+  \centering
+  \begin{tabular}{ll}
+    a) & b) \\
+		\vtop{\vskip-2ex\hbox{\includegraphics[width=.48\linewidth]{rysA/Manual_my_routes.png}}} &
+    \vtop{\vskip-2ex\hbox{\includegraphics[width=.48\linewidth]{rysA/Manual_route_and_fuel.png}}}
+  \end{tabular}
+  \caption{Widoki tras kierowcy: a) lista tras, b) proponowana trasa i koszty paliwa.}
+  \label{fig:man_driver_routes_and_fuel}
+\end{figure}

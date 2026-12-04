@@ -179,7 +179,7 @@ Eider-Rider.Core
         \-- UserDto.cs
 \end{lstlisting}
 
-Serwis \texttt{RouteMatchingService} realizująca algorytm dopasowywania tras pasażerów do tras kierowców jest zarejestrowana w kontenerze DI aplikacji jako \texttt{Scoped}.
+Serwis \texttt{RouteMatchingService} realizujący algorytm dopasowywania tras pasażerów do tras kierowców jest zarejestrowany w kontenerze DI aplikacji jako \texttt{Scoped}.
 Oznacza to, że instancja serwisu jest tworzona raz na żądanie HTTP i współdzielona w ramach tego żądania.
 \texttt{RouteCalculator} to klasa, która odpowiada za obliczenie trasy przy jej zapisywaniu do bazy danych. 
 Używa do tej gotowej implementacji algorytmu Dijkstry.
